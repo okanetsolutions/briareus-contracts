@@ -2,15 +2,16 @@
 
 [![CI](https://github.com/okanetsolutions/briareus-contracts/actions/workflows/ci.yml/badge.svg)](https://github.com/okanetsolutions/briareus-contracts/actions/workflows/ci.yml) [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 
-The design tokens of the [Briareus](https://github.com/nadinyamaui/briareus) clients in one place: colours for dark and light, what colour each session status takes, text styles, corner radii, layout widths and the working indicator. [Style Dictionary](https://styledictionary.com/info/tokens/) builds them into each client's own idiom, so a change here reaches Windows, the Mac, iPhone and iPad, and Android as one reviewed diff instead of four hand edits. Quest still needs a hand edit in `ui/Theme.kt` until it adopts the generated file.
+The design tokens of the [Briareus](https://github.com/nadinyamaui/briareus) clients in one place: colours for dark and light, what colour each session status takes, text styles, corner radii, layout widths and the working indicator. [Style Dictionary](https://styledictionary.com/info/tokens/) builds them into each client's own idiom, so a change here reaches Windows, the Mac, iPhone and iPad, Android and the web as one reviewed diff instead of five hand edits. Quest still needs a hand edit in `ui/Theme.kt` until it adopts the generated file.
 
 | Client | Gets | Copied to |
 | --- | --- | --- |
-| [briareus-windows](https://github.com/okanetsolutions/briareus-windows) (C11, Win32) | `dist/c/briareus_tokens.h`, header-only | `app/briareus_tokens.h` |
+| [briareus-rust](https://github.com/okanetsolutions/briareus-rust) (Rust, Win32; the Windows client) | `dist/c/briareus_tokens.h`, header-only | `crates/app/src/tokens.rs`, the same values in Rust |
 | [briareus-swift](https://github.com/okanetsolutions/briareus-swift) (SwiftUI, Mac and iOS) | `dist/swift/BriareusTokens.swift`, no UIKit/AppKit | `Mac/Core/BriareusTokens.swift` |
 | [briareus-android](https://github.com/okanetsolutions/briareus-android) (Kotlin, Compose) | `dist/kotlin/BriareusTokens.kt` | `app/src/main/kotlin/com/okanetsolutions/briareus/tokens/BriareusTokens.kt` |
 | [briareus-quest](https://github.com/okanetsolutions/briareus-quest) (Kotlin, Compose) | `dist/kotlin/BriareusTokens.kt` | Not adopted yet: `ui/Theme.kt` keeps a hand copy of the dark palette and headset type, with the same values |
-| Anything on the web (docs, a status page) | `dist/css/briareus-tokens.css`, `dist/json/briareus-tokens.json` | |
+| [briareus-web](https://github.com/okanetsolutions/briareus-web) (Laravel for Rust, Inertia and React, in the browser) | `dist/css/briareus-tokens.css` | `resources/css/briareus-tokens.css`, in that repository's formatting |
+| Anything else on the web (docs, a status page) | `dist/css/briareus-tokens.css`, `dist/json/briareus-tokens.json` | |
 
 The server ([nadinyamaui/briareus](https://github.com/nadinyamaui/briareus)) has no UI of its own any more; what it owns here is the vocabulary of session statuses (`running`, `idle`, `waiting`, …) that [`tokens/semantic/status.json`](tokens/semantic/status.json) maps to colours. When the server adds a status, add it there.
 
@@ -38,7 +39,7 @@ Tokens are in the [DTCG format](https://www.designtokens.org/tr/drafts/format/) 
 
 ## Features
 
-[FEATURES.md](FEATURES.md) shows, for each of the 109 tracked features, including the proposed All sessions view and menu status widget, whether Windows, the Mac, iPhone/iPad, Android and Quest have it in full, in part, not at all, or cannot (n/a). It also lists the features the server or every client dropped (with any calls a client still carries for them), and the server routes no client calls. It is generated from [features/features.json](features/features.json): when a client gains or loses a feature, update the JSON in the same change and run `npm run build`.
+[FEATURES.md](FEATURES.md) shows, for each of the 112 tracked features, including the proposed menu status widget, whether Windows, the Mac, iPhone/iPad, Android, Quest and the web have it in full, in part, not at all, or cannot (n/a). It also lists the features the server or every client dropped (with any calls a client still carries for them), and the server routes no client calls. It is generated from [features/features.json](features/features.json): when a client gains or loses a feature, update the JSON in the same change and run `npm run build`.
 
 ## Changing a token
 
@@ -54,11 +55,11 @@ npm run check
 
 That builds `dist/`, checks contrast (ink on every surface ≥ 4.5:1, muted on canvas and sidebar ≥ 4.5:1, accent and status colours on canvas ≥ 3:1, chart colours ≥ 3:1 on the surfaces they sit on, both modes), and fails if the committed `dist/` differs from what the tokens build. Commit `tokens/` and `dist/` together.
 
-Each adopting client then copies its file from `dist/` to the path in the table above (`node scripts/sync.mjs` does it for checkouts beside this one).
+Each adopting client then copies its file from `dist/` to the path in the table above (`node scripts/sync.mjs` does it for the Swift and Android checkouts beside this one).
 
 ## Using the tokens
 
-**Windows.** Colours are `0xRRGGBB`, which is what `theme.c`'s `rgb_hex` already takes:
+**Windows.** The client is written in Rust and mirrors the header in `tokens.rs`, with each `BRIAREUS_X` named `X`. Colours are `0xRRGGBB`, not `COLORREF`'s `0x00BBGGRR`, so `rgb_hex` turns them round. In C:
 
 ```c
 #include "briareus_tokens.h"

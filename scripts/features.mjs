@@ -3,7 +3,7 @@ import { readFile, writeFile } from 'node:fs/promises';
 
 const root = new URL('..', import.meta.url);
 const data = JSON.parse(await readFile(new URL('features/features.json', root), 'utf8'));
-const NAMES = { windows: 'Windows', mac: 'Mac', ios: 'iPhone/iPad', android: 'Android', quest: 'Quest' };
+const NAMES = { windows: 'Windows', mac: 'Mac', ios: 'iPhone/iPad', android: 'Android', quest: 'Quest', web: 'Web' };
 const MARK = { full: '●', partial: '◐', none: '·', 'n/a': '–' };
 
 const all = data.areas.flatMap((a) => a.features);

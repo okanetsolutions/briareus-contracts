@@ -1,8 +1,8 @@
 # Wireframes
 
-One wireframe per screen, not one per platform, for the Windows client's screens (the ones not drawn yet are listed below): Windows, the Mac, iPhone and iPad, Android and Quest all build the same structure. They set what sits where. Colour, type and spacing come from the tokens in [`tokens/`](../tokens), so the wireframes are drawn in greys on purpose.
+One wireframe per screen, not one per platform, for the Windows client's screens (the ones not drawn yet are listed below): Windows, the Mac, iPhone and iPad, Android, Quest and the web all build the same structure. They set what sits where. Colour, type and spacing come from the tokens in [`tokens/`](../tokens), so the wireframes are drawn in greys on purpose.
 
-[briareus-windows](https://github.com/okanetsolutions/briareus-windows) is the reference for how a screen looks: each wireframe is drawn from its layout code (`app/main.c`, `app/screen_*.c`), and the other clients match that structure, differing only where the platform notes say.
+The Windows client, [briareus-rust](https://github.com/okanetsolutions/briareus-rust), is the reference for how a screen looks (`crates/app/src/screens`), and the other clients match that structure, differing only where the platform notes say. The wireframes so far were drawn from the layout code of the C client it was ported from, whose repository is gone.
 
 Across these drawings, the 🎙 Meet header button, the Meeting assistant and Database pool entries in the settings sidebar, the db chip on its project rows and any Findings section in a session panel are retired; the rows below note other retired parts.
 
@@ -26,7 +26,7 @@ Across these drawings, the 🎙 Meet header button, the Meeting assistant and Da
 | Issue | [`issue.excalidraw`](issue.excalidraw) · [preview](issue.svg) | Edit PR/issue and update branch, Issue page, Start a session on an issue, Close an issue; its note that an epic is started from the web dashboard is out of date |
 | Findings | [`findings.excalidraw`](findings.excalidraw) · [preview](findings.svg) | Detached windows / panels; its findings queue and triage are retired (core #228), and its note that Windows lacks SSH approvals is out of date |
 | Dashboard | [`dashboard.excalidraw`](dashboard.excalidraw) · [preview](dashboard.svg) | Spend dashboard, Detached windows / panels; the drawing predates provider quotas on the dashboard, which Windows now lists, and its "web dashboard" token instructions are out of date |
-| Mail | [`mail.excalidraw`](mail.excalidraw) · [preview](mail.svg) | Mail inbox; the drawing shows the earlier reply-at-provider flow, Windows now replies in the thread |
+| Mail | [`mail.excalidraw`](mail.excalidraw) · [preview](mail.svg) | Mail inbox; the server dropped it (core #384), and Windows keeps only the mailbox settings |
 | WhatsApp | [`whatsapp.excalidraw`](whatsapp.excalidraw) · [preview](whatsapp.svg) | WhatsApp, Detached windows / panels |
 | Meeting assistant (retired) | [`meeting.excalidraw`](meeting.excalidraw) · [preview](meeting.svg) | None: the meeting assistant was removed from every client; kept for reference |
 | Settings · Projects | [`settings-projects.excalidraw`](settings-projects.excalidraw) · [preview](settings-projects.svg) | Adapt to server and token, Projects settings; the db chip on project rows drawn here is retired (core #274); its "web dashboard" pointers (Prompts) are out of date |
@@ -36,11 +36,11 @@ Across these drawings, the 🎙 Meet header button, the Meeting assistant and Da
 
 ## All sessions proposal
 
-The [All sessions preview](all-sessions.svg) and [editable scene](all-sessions.excalidraw) add **All** above the individual projects, opening a combined session list with a project label on every row. Wide and narrow layouts follow the existing Windows navigation. See [behavior, platform notes and source revision](all-sessions.md). This is a proposed client feature; regenerate both files with `node scripts/all-sessions-wireframes.mjs`.
+The [All sessions preview](all-sessions.svg) and [editable scene](all-sessions.excalidraw) add **All** above the individual projects, opening a combined session list with a project label on every row. Wide and narrow layouts follow the existing Windows navigation. See [behavior, platform notes and source revision](all-sessions.md). Windows and the web client have it, the web as **All projects** in its project menu; for the others it is a proposal. Regenerate both files with `node scripts/all-sessions-wireframes.mjs`.
 
 ## Home Assistant
 
-Windows ships a simpler version of these screens on core's Home Assistant bridge: a setup or disconnected message until the bridge connects, then a status line above three tabs (Entities, Actions, Events), and a picked entity's JSON above the list, instead of a Connection destination and a detail pane. The other clients do not have them yet. The drawings are the original proposal. See [behavior and source revisions](home-assistant.md).
+Windows ships a simpler version of these screens on core's Home Assistant bridge: a setup or disconnected message until the bridge connects, then a status line above three tabs (Entities, Actions, Events), and a picked entity's JSON above the list, instead of a Connection destination and a detail pane. The web client has them too, on a Smart home page opened from **Settings → Account**. The other clients do not have them yet. The drawings are the original proposal. See [behavior and source revisions](home-assistant.md).
 
 | Screen | File | Features |
 | --- | --- | --- |
@@ -51,9 +51,9 @@ Windows ships a simpler version of these screens on core's Home Assistant bridge
 
 These four scenes, the menu status proposal, and their previews can be regenerated together with `node scripts/home-assistant-wireframes.mjs`.
 
-Not drawn, because Windows does not offer them (27): Revoke token from the app, Weak or lost connection, Pin conversations, Task cost history, Side question (/btw), Guard uncertain sends, QA loop toggle, Link a pull request, Recover interrupted session, Annotated preview feedback, QA recordings, GitHub deployments, Envoyer accounts & deployments, Agent memories, SSH host monitoring, Slack workspaces, Server administration, Devices & tokens, Personal connections, Sharing, Background notifications, Reply from notification, GPT-Realtime voice assistant, Hands-free conversation line, CarPlay, Slack inbox, Search conversations. When one is built, draw it from the client that has it.
+Not drawn, because Windows does not offer them (7): QA loop toggle, Devices & tokens, Reply from notification, GPT-Realtime voice assistant, Hands-free conversation line, CarPlay, Slack inbox. When one is built, draw it from the client that has it.
 
-Offered by Windows but not drawn yet (18): Self-update, Waiting on background work, Pictures in replies, Saved prompt library, Session mail wake, SSH and Slack approvals, Stored code reviews, Review outcome and security pass, Review approvals, Security overview, Resource stats, CI/CD statistics, GitHub accounts, Project GitHub account and health, Waiting/working overview, Pull requests waiting on you, Sleep mode, Now playing. Each says so with `undrawn` in `features/features.json`; draw it from the Windows screen and replace `undrawn` with its `wireframes`.
+Offered by Windows but not drawn yet (41): Revoke token from the app, Self-update, Weak or lost connection, Pin conversations, Waiting on background work, Task cost history, Pictures in replies, Saved prompt library, Side question (/btw), Guard uncertain sends, Link a pull request, Recover interrupted session, Session mail wake, Session alarms, Publish a file, Annotated preview feedback, QA recordings, SSH and Slack approvals, Stored code reviews, Review outcome and security pass, Review approvals, Security overview, Review quality, GitHub deployments, Envoyer accounts & deployments, Agent memories, Resource stats, CI/CD statistics, SSH host monitoring, Slack workspaces, Server administration, GitHub accounts, Project GitHub account and health, Personal connections, Sharing, Background notifications, Waiting/working overview, Pull requests waiting on you, Sleep mode, Now playing, Search conversations. Each says so with `undrawn` in `features/features.json`; draw it from the Windows screen and replace `undrawn` with its `wireframes`.
 
 Not drawn by design: Light and dark themes (colour comes from the tokens, and the wireframes are greys).
 

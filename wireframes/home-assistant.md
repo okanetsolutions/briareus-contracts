@@ -1,6 +1,6 @@
 # Home Assistant wireframes
 
-These screens were drawn as proposals for the merged [Core bridge, PR #147](https://github.com/nadinyamaui/briareus/pull/147). Windows has since shipped a simpler version, reached from **Settings → Smart home**; for the other clients these drawings are still proposals. The bridge works independently of projects and agent sessions.
+These screens were drawn as proposals for the merged [Core bridge, PR #147](https://github.com/nadinyamaui/briareus/pull/147). Windows has since shipped a simpler version, reached from **Settings → Smart home**, and so has the web client, from **Settings → Account**; for the other clients these drawings are still proposals. The bridge works independently of projects and agent sessions.
 
 | Screen | Preview | Editable scene |
 | --- | --- | --- |
@@ -11,7 +11,7 @@ These screens were drawn as proposals for the merged [Core bridge, PR #147](http
 
 ## Navigation
 
-Windows opens the screens from **Settings → Smart home**. The drawings show the original proposal, a **Home Assistant** row below the projects that opens the entities screen. It is global, so a project does not need to be selected. Show the entry only when the API catalog has the Home Assistant routes and the token may call them: reading needs `read`, calling services and firing events needs `manage` (see API behavior). Windows currently shows it only to Admin tokens, which is stricter than the server requires.
+Windows opens the screens from **Settings → Smart home**. The drawings show the original proposal, a **Home Assistant** row below the projects that opens the entities screen. It is global, so a project does not need to be selected. Show the entry only when the API catalog has the Home Assistant routes and the token may call them: reading needs `read`, calling services and firing events needs `manage` (see API behavior).
 
 On entry, check the connection. In the original proposal an unconfigured bridge opens the connection screen with setup guidance, a connected bridge opens entities, and the wide header provides Entities, Actions, Events, and Connection destinations. Windows instead shows only the setup or disconnected message until the bridge connects, and then a "Connected" status line above three tabs: Entities, Actions and Events. Below 1024px, a client uses a selector with those same three tabs under the Home Assistant title, followed by one pane at a time. In the proposal, selecting an entity opens its detail pane and Back returns to the list with its domain filter intact; Windows shows the picked entity's JSON above the list.
 
@@ -36,7 +36,7 @@ Poll entities only while the screen is visible and show when the last read succe
 
 Disable submission while an action or event is pending. A timeout or invalid receipt can mean the operation ran. Never retry a POST automatically. Offer **Read entity state** for a targeted action before the user decides whether to retry. For events or actions without an entity target, direct the user to check Home Assistant. A 400 retains the inputs with the error, a 404 reports the missing item, and a 429 reports rate limiting. A 403 on a `GET` removes access; a 403 on a service call or event means the token lacks `manage`, so disable actions and events for it and keep the reads. An upstream credentials error is 502 and must not sign the user out of Briareus.
 
-Each user connects their own Home Assistant with `PUT /me/home-assistant` (URL and a write-only token) and disconnects it with `DELETE /me/home-assistant`; the Mac and iPhone offer this under Personal connections. The original operator, the first user, also has the one `HOME_ASSISTANT_URL` and `HOME_ASSISTANT_TOKEN` set on the server. Windows has no form for the personal connection yet. Physical device setup, pairing, area management, and automation configuration stay in Home Assistant. The bridge exposes entities, not the device or area registries.
+Each user connects their own Home Assistant with `PUT /me/home-assistant` (URL and a write-only token) and disconnects it with `DELETE /me/home-assistant`; Windows, the Mac and iPhone offer this under Personal connections, and the web client in **Settings → Account**. The original operator, the first user, also has the one `HOME_ASSISTANT_URL` and `HOME_ASSISTANT_TOKEN` set on the server. Physical device setup, pairing, area management, and automation configuration stay in Home Assistant. The bridge exposes entities, not the device or area registries.
 
 ## Source revisions
 
@@ -46,7 +46,7 @@ The original proposal was drawn from these revisions, checked on 2026-10-12:
 - [Windows bf6359f](https://github.com/okanetsolutions/briareus-windows/tree/bf6359f9213979b52deef9f6d76f647109b359de): `app/main.c` and `app/screen_projects.c` define the reference shell; no Home Assistant client implementation was found.
 - [Swift abb71be](https://github.com/okanetsolutions/briareus-swift/tree/abb71bec5825319c769218601c8361d85b5bc81a) and [Quest c71fb2e](https://github.com/okanetsolutions/briareus-quest/tree/c71fb2e94a253075496f2a9db4b7ca8d1ad34161): no Home Assistant client implementation was found.
 
-The current text follows [Core c749e2a](https://github.com/nadinyamaui/briareus/tree/c749e2a) (`lib/api-v1-catalog.js`: per-user routes and `/me/home-assistant`) and [Windows 70d3404](https://github.com/okanetsolutions/briareus-windows/tree/70d3404) (`app/screen_home_assistant.c`), checked on 2026-11-21. The feature matrix marks Windows full for entities, actions and events and partial for the connection (no personal-connection form, and its not-configured message names only the server variables); all four are shown to Admin tokens only, and the other clients none.
+The current text follows [Core c749e2a](https://github.com/nadinyamaui/briareus/tree/c749e2a) (`lib/api-v1-catalog.js`: per-user routes and `/me/home-assistant`) and [Windows 70d3404](https://github.com/okanetsolutions/briareus-windows/tree/70d3404) (`app/screen_home_assistant.c`), checked on 2026-11-21, and Windows (briareus-rust a0ede16) and the web client (briareus-web a7208c9), checked on 2026-12-23. The feature matrix marks both full for all four features, and the other clients none.
 
 ## Editing
 
