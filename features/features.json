@@ -2317,7 +2317,7 @@
           ],
           "support": {
             "windows": "none",
-            "mac": "partial",
+            "mac": "none",
             "ios": "none",
             "android": "none",
             "quest": "none",
@@ -2325,7 +2325,7 @@
           },
           "notes": {
             "windows": "Embeds web.whatsapp.com in WebView2, which links no phone to the server.",
-            "mac": "Embeds WhatsApp Web; /whatsapp API not used.",
+            "mac": "Embeds WhatsApp Web, which links no phone to the server.",
             "web": "In Settings."
           },
           "wireframes": [

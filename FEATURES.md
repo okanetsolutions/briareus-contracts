@@ -8,8 +8,8 @@ What each Briareus client offers, feature by feature, against the server API (/a
 | | Windows | Mac | iPhone/iPad | Android | Quest | Web |
 | --- | --- | --- | --- | --- | --- | --- |
 | ● full | 97 | 88 | 67 | 33 | 28 | 89 |
-| ◐ partial | 5 | 1 | 3 | 11 | 7 | 7 |
-| · none | 6 | 19 | 38 | 64 | 73 | 8 |
+| ◐ partial | 5 | 0 | 3 | 11 | 7 | 7 |
+| · none | 6 | 20 | 38 | 64 | 73 | 8 |
 | – n/a | 1 | 1 | 1 | 1 | 1 | 5 |
 
 ## Connection & pairing
@@ -186,7 +186,7 @@ What each Briareus client offers, feature by feature, against the server API (/a
 
 | Feature | Windows | Mac | iPhone/iPad | Android | Quest | Web | Notes |
 | --- | :---: | :---: | :---: | :---: | :---: | :---: | --- |
-| **WhatsApp**<br>Link a phone's WhatsApp to the server for agent sessions to use: start it, scan the QR code, see its status and unlink it. Wireframe: [whatsapp](wireframes/whatsapp.svg) | · | ◐ | · | · | · | ● | **Windows:** Embeds web.whatsapp.com in WebView2, which links no phone to the server. **Mac:** Embeds WhatsApp Web; /whatsapp API not used. **Web:** In Settings. |
+| **WhatsApp**<br>Link a phone's WhatsApp to the server for agent sessions to use: start it, scan the QR code, see its status and unlink it. Wireframe: [whatsapp](wireframes/whatsapp.svg) | · | · | · | · | · | ● | **Windows:** Embeds web.whatsapp.com in WebView2, which links no phone to the server. **Mac:** Embeds WhatsApp Web, which links no phone to the server. **Web:** In Settings. |
 
 ## Multi-window & layout
 
