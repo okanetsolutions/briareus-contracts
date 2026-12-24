@@ -1,12 +1,13 @@
 {
-  "$description": "What each Briareus client offers, feature by feature, against the server API (/api/v1). Support is full, partial, none, or n/a (the platform cannot, not merely does not). Audited from each client's code on 2026-11-21 (briareus-windows 70d3404, briareus-swift 385471c, briareus-android 84d2832, briareus-quest 28619fb) and against the server's /api/v1 at core c749e2a; update it in the same pull request that adds or removes a feature in a client.",
-  "audited": "2026-11-21",
+  "$description": "What each Briareus client offers, feature by feature, against the server API (/api/v1). Support is full, partial, none, or n/a (the platform cannot, not merely does not). The Windows column was audited from the client's code on 2026-12-23 (briareus-rust a0ede16) and the web column on 2026-12-24 (briareus-web 1239b3ca), both against the server's /api/v1 at core d43990b; the other columns are from the audit of 2026-11-21 (briareus-swift 385471c, briareus-android 84d2832, briareus-quest 28619fb, core c749e2a). Of those columns, only the rows whose description or routes pull request #16 changed were checked again on 2026-12-24, with the routes no client calls and the retired features (briareus-swift ef9959e, briareus-android 68a3f9f, briareus-quest 5928f5d). Update it in the same pull request that adds or removes a feature in a client.",
+  "audited": "2026-12-24",
   "clients": [
     "windows",
     "mac",
     "ios",
     "android",
-    "quest"
+    "quest",
+    "web"
   ],
   "areas": [
     {
@@ -26,10 +27,12 @@
             "mac": "full",
             "ios": "full",
             "android": "full",
-            "quest": "full"
+            "quest": "full",
+            "web": "partial"
           },
           "notes": {
-            "ios": "CarPlay cannot pair; the phone does."
+            "ios": "CarPlay cannot pair; the phone does.",
+            "web": "Not in the OS secure store: the app's own server keeps the address and the token in an encrypted session, and the browser never holds the token. Any Briareus server on the public internet."
           },
           "wireframes": [
             "pairing"
@@ -47,10 +50,12 @@
             "mac": "full",
             "ios": "full",
             "android": "full",
-            "quest": "full"
+            "quest": "full",
+            "web": "partial"
           },
           "notes": {
-            "android": "Catalog re-read on launch; a permission or project change clears the cache."
+            "android": "Catalog re-read on launch; a permission or project change clears the cache.",
+            "web": "Controls follow the token's permission, but the catalog is read only to build the settings forms, so what an older server lacks is not hidden."
           },
           "wireframes": [
             "pairing",
@@ -66,17 +71,18 @@
             "DELETE /token"
           ],
           "support": {
-            "windows": "none",
+            "windows": "full",
             "mac": "none",
             "ios": "full",
             "android": "full",
-            "quest": "full"
+            "quest": "full",
+            "web": "full"
           },
           "notes": {
-            "windows": "Sign-out forgets the token locally without revoking it on the server.",
             "mac": "Sign out is local only, and its message still points to web Settings, which no longer exists; tokens are revoked on the server with `npm run create-token -- --revoke`. revoke_token is in the core table but unused by the Mac UI.",
             "quest": "From the sidebar's settings menu."
-          }
+          },
+          "undrawn": "Windows offers it, but no wireframe draws it yet."
         },
         {
           "id": "offline-cache",
@@ -90,11 +96,13 @@
             "mac": "full",
             "ios": "full",
             "android": "full",
-            "quest": "full"
+            "quest": "full",
+            "web": "partial"
           },
           "notes": {
             "android": "Encrypted on the device.",
-            "quest": "Encrypted on the headset."
+            "quest": "Encrypted on the headset.",
+            "web": "Kept in memory only: a reload reads everything again."
           },
           "wireframes": [
             "project-pulls"
@@ -109,14 +117,15 @@
             "GET /sessions/{id}/events"
           ],
           "support": {
-            "windows": "partial",
+            "windows": "full",
             "mac": "full",
             "ios": "full",
             "android": "full",
-            "quest": "full"
+            "quest": "full",
+            "web": "full"
           },
           "notes": {
-            "windows": "Screens poll with backoff; GET /events is opened only by the sleep-mode wall, and /sessions/{id}/events is never used.",
+            "windows": "Lists and the open conversation; Status polls.",
             "mac": "Paused while offline (see Weak or lost connection).",
             "ios": "Foreground only: iOS closes the streams in the background and they catch up on return; polling carries on where the server lacks them."
           },
@@ -134,12 +143,14 @@
             "mac": "full",
             "ios": "n/a",
             "android": "none",
-            "quest": "none"
+            "quest": "none",
+            "web": "n/a"
           },
           "notes": {
             "ios": "Distributed via App Store/TestFlight.",
             "android": "Signed APKs on GitHub releases, no in-app updater; Android could install updates.",
-            "quest": "Sideloaded APK with no updater; Android could install updates."
+            "quest": "Sideloaded APK with no updater; Android could install updates.",
+            "web": "A page always loads the deployed version."
           },
           "undrawn": "Windows offers it, but no wireframe draws it yet."
         },
@@ -149,18 +160,19 @@
           "description": "Say when the app is offline or cannot reach the server and since when the screen was saved; pause or slow polling and streams on a poor link and read every screen again when it returns.",
           "api": [],
           "support": {
-            "windows": "none",
+            "windows": "full",
             "mac": "full",
             "ios": "full",
             "android": "partial",
-            "quest": "partial"
+            "quest": "partial",
+            "web": "full"
           },
           "notes": {
-            "windows": "Polls with backoff; no offline notice.",
             "ios": "Also slows polling in Low Data Mode.",
             "android": "Shows whether it is live, connecting or offline and reconnects with backoff; no saved-since notice.",
             "quest": "Shows whether it is live, connecting or offline and reconnects with backoff; no saved-since notice."
-          }
+          },
+          "undrawn": "Windows offers it, but no wireframe draws it yet."
         }
       ]
     },
@@ -181,7 +193,8 @@
             "mac": "full",
             "ios": "full",
             "android": "full",
-            "quest": "full"
+            "quest": "full",
+            "web": "full"
           },
           "notes": {
             "mac": "Pinned first; an orchestrator's workers nest under it and fold.",
@@ -196,17 +209,18 @@
         {
           "id": "all-sessions",
           "title": "All sessions across projects",
-          "description": "Select All above the projects to browse accessible sessions together, with a project label on every row; proposed UI, no client implementation.",
+          "description": "Select All above the projects to browse accessible sessions together, with a project label on every row.",
           "api": [
             "GET /projects",
             "GET /sessions"
           ],
           "support": {
-            "windows": "none",
+            "windows": "full",
             "mac": "none",
             "ios": "none",
             "android": "none",
-            "quest": "none"
+            "quest": "none",
+            "web": "full"
           },
           "notes": {},
           "wireframes": [
@@ -226,7 +240,8 @@
             "mac": "full",
             "ios": "none",
             "android": "none",
-            "quest": "none"
+            "quest": "none",
+            "web": "full"
           },
           "notes": {
             "ios": "No multi-select on iPhone or iPad; a conversation's own menu closes or deletes it one at a time."
@@ -249,7 +264,8 @@
             "mac": "full",
             "ios": "full",
             "android": "full",
-            "quest": "full"
+            "quest": "full",
+            "web": "full"
           },
           "notes": {
             "mac": "The review-loop option is gone (server dropped it).",
@@ -271,7 +287,8 @@
             "mac": "full",
             "ios": "full",
             "android": "none",
-            "quest": "none"
+            "quest": "none",
+            "web": "full"
           },
           "notes": {
             "ios": "Worktree, Local or Orchestrator in New conversation; an epic cannot be started from the iPhone/iPad app."
@@ -288,13 +305,17 @@
             "PATCH /sessions/{id}"
           ],
           "support": {
-            "windows": "none",
+            "windows": "partial",
             "mac": "full",
             "ios": "full",
             "android": "none",
-            "quest": "none"
+            "quest": "none",
+            "web": "full"
           },
-          "notes": {}
+          "notes": {
+            "windows": "Pins are kept on this computer, not on the server, so other clients do not see them."
+          },
+          "undrawn": "Windows offers it, but no wireframe draws it yet."
         }
       ]
     },
@@ -315,7 +336,8 @@
             "mac": "full",
             "ios": "full",
             "android": "full",
-            "quest": "full"
+            "quest": "full",
+            "web": "full"
           },
           "notes": {},
           "wireframes": [
@@ -332,7 +354,8 @@
             "mac": "full",
             "ios": "full",
             "android": "full",
-            "quest": "full"
+            "quest": "full",
+            "web": "full"
           },
           "notes": {
             "mac": "Tables also copy whole as Markdown; image links preview inline.",
@@ -353,7 +376,8 @@
             "mac": "full",
             "ios": "full",
             "android": "full",
-            "quest": "full"
+            "quest": "full",
+            "web": "full"
           },
           "notes": {},
           "wireframes": [
@@ -372,7 +396,8 @@
             "mac": "full",
             "ios": "full",
             "android": "none",
-            "quest": "none"
+            "quest": "none",
+            "web": "full"
           },
           "notes": {
             "windows": "Working line names the background task, or counts several, from the session's backgroundTasks.",
@@ -394,7 +419,8 @@
             "mac": "full",
             "ios": "full",
             "android": "partial",
-            "quest": "partial"
+            "quest": "partial",
+            "web": "full"
           },
           "notes": {
             "mac": "PR, commits, reviews, checks and context use; no findings any more.",
@@ -414,15 +440,17 @@
             "GET /tasks/{id}"
           ],
           "support": {
-            "windows": "none",
+            "windows": "full",
             "mac": "full",
             "ios": "none",
             "android": "none",
-            "quest": "none"
+            "quest": "none",
+            "web": "full"
           },
           "notes": {
             "mac": "Admin token."
-          }
+          },
+          "undrawn": "Windows offers it, but no wireframe draws it yet."
         },
         {
           "id": "reply-pictures",
@@ -434,10 +462,12 @@
             "mac": "full",
             "ios": "full",
             "android": "none",
-            "quest": "none"
+            "quest": "none",
+            "web": "partial"
           },
           "notes": {
-            "windows": "Pictures on other hosts load only after a click."
+            "windows": "Pictures on other hosts load only after a click.",
+            "web": "Pictures embedded in the Markdown; a plain link to a picture file stays a link."
           },
           "undrawn": "Windows offers it, but no wireframe draws it yet."
         }
@@ -459,7 +489,8 @@
             "mac": "full",
             "ios": "full",
             "android": "full",
-            "quest": "full"
+            "quest": "full",
+            "web": "full"
           },
           "notes": {},
           "wireframes": [
@@ -478,7 +509,8 @@
             "mac": "full",
             "ios": "full",
             "android": "full",
-            "quest": "full"
+            "quest": "full",
+            "web": "full"
           },
           "notes": {
             "android": "System document picker only.",
@@ -501,7 +533,8 @@
             "mac": "full",
             "ios": "full",
             "android": "full",
-            "quest": "full"
+            "quest": "full",
+            "web": "full"
           },
           "notes": {
             "windows": "Sends POST /transcribe; does not call GET /transcribe.",
@@ -525,7 +558,8 @@
             "mac": "full",
             "ios": "full",
             "android": "full",
-            "quest": "full"
+            "quest": "full",
+            "web": "full"
           },
           "notes": {},
           "wireframes": [
@@ -544,7 +578,8 @@
             "mac": "full",
             "ios": "full",
             "android": "full",
-            "quest": "full"
+            "quest": "full",
+            "web": "full"
           },
           "notes": {
             "android": "Also from notifications and the status panel.",
@@ -569,7 +604,8 @@
             "mac": "full",
             "ios": "partial",
             "android": "none",
-            "quest": "none"
+            "quest": "none",
+            "web": "full"
           },
           "notes": {
             "windows": "Picker in the composer, New session and Give feedback; insert, save, edit and delete.",
@@ -585,15 +621,18 @@
             "POST /sessions/{id}/btw"
           ],
           "support": {
-            "windows": "none",
+            "windows": "full",
             "mac": "full",
             "ios": "none",
             "android": "none",
-            "quest": "none"
+            "quest": "none",
+            "web": "full"
           },
           "notes": {
-            "mac": "Sends a message starting with /btw (the server answers it the same way) rather than POST /sessions/{id}/btw; the question and answer show in the transcript."
-          }
+            "mac": "Sends a message starting with /btw (the server answers it the same way) rather than POST /sessions/{id}/btw; the question and answer show in the transcript.",
+            "web": "Sends a message starting with /btw, like the Mac."
+          },
+          "undrawn": "Windows offers it, but no wireframe draws it yet."
         },
         {
           "id": "uncertain-send-guard",
@@ -604,15 +643,18 @@
             "POST /sessions"
           ],
           "support": {
-            "windows": "none",
+            "windows": "full",
             "mac": "none",
             "ios": "none",
             "android": "full",
-            "quest": "none"
+            "quest": "none",
+            "web": "partial"
           },
           "notes": {
-            "android": "Client-side guard kept in the cache; does not send `clientMessageId` yet."
-          }
+            "android": "Client-side guard kept in the cache; does not send `clientMessageId` yet.",
+            "web": "Keeps the draft and sends it again with the same `clientMessageId`, which the server takes once; it does not block another try."
+          },
+          "undrawn": "Windows offers it, but no wireframe draws it yet."
         }
       ]
     },
@@ -632,7 +674,8 @@
             "mac": "full",
             "ios": "full",
             "android": "full",
-            "quest": "full"
+            "quest": "full",
+            "web": "full"
           },
           "notes": {},
           "wireframes": [
@@ -653,7 +696,8 @@
             "mac": "full",
             "ios": "full",
             "android": "full",
-            "quest": "full"
+            "quest": "full",
+            "web": "full"
           },
           "notes": {},
           "wireframes": [
@@ -672,7 +716,8 @@
             "mac": "full",
             "ios": "full",
             "android": "full",
-            "quest": "none"
+            "quest": "none",
+            "web": "full"
           },
           "notes": {
             "quest": "No PATCH /sessions route in the client."
@@ -694,7 +739,8 @@
             "mac": "full",
             "ios": "full",
             "android": "full",
-            "quest": "none"
+            "quest": "none",
+            "web": "full"
           },
           "notes": {
             "android": "Each behind a confirmation."
@@ -704,26 +750,6 @@
           ]
         },
         {
-          "id": "qa-loop",
-          "title": "QA loop toggle",
-          "description": "Arm an automatic QA run on a session.",
-          "api": [
-            "POST /sessions/{id}/qa-loop"
-          ],
-          "support": {
-            "windows": "none",
-            "mac": "none",
-            "ios": "none",
-            "android": "none",
-            "quest": "none"
-          },
-          "notes": {
-            "windows": "Route is in core/api.c's table but no screen calls it.",
-            "mac": "qa_loop is in the core table but unused.",
-            "ios": "qa_loop is in the core table but unused."
-          }
-        },
-        {
           "id": "link-pr",
           "title": "Link a pull request",
           "description": "Attach a PR to a session after the server checks the branch.",
@@ -731,17 +757,18 @@
             "POST /sessions/{id}/link-pr"
           ],
           "support": {
-            "windows": "none",
+            "windows": "full",
             "mac": "none",
             "ios": "none",
             "android": "none",
-            "quest": "none"
+            "quest": "none",
+            "web": "full"
           },
           "notes": {
-            "windows": "Route is in the table but unused by the UI.",
             "mac": "link_pr is in the core table but unused.",
             "ios": "link_pr is in the core table but unused."
-          }
+          },
+          "undrawn": "Windows offers it, but no wireframe draws it yet."
         },
         {
           "id": "recovery-resume",
@@ -752,15 +779,19 @@
             "POST /sessions/{id}/recovery"
           ],
           "support": {
-            "windows": "none",
+            "windows": "full",
             "mac": "full",
             "ios": "none",
             "android": "none",
-            "quest": "none"
+            "quest": "none",
+            "web": "full"
           },
           "notes": {
-            "mac": "Admin token."
-          }
+            "windows": "Admin token.",
+            "mac": "Admin token.",
+            "web": "Admin token."
+          },
+          "undrawn": "Windows offers it, but no wireframe draws it yet."
         },
         {
           "id": "session-webhook",
@@ -776,7 +807,8 @@
             "mac": "full",
             "ios": "full",
             "android": "none",
-            "quest": "none"
+            "quest": "none",
+            "web": "full"
           },
           "notes": {
             "windows": "Turns in a row now takes 0 to 1000, 0 for no limit."
@@ -798,12 +830,52 @@
             "mac": "full",
             "ios": "none",
             "android": "none",
-            "quest": "none"
+            "quest": "none",
+            "web": "partial"
           },
           "notes": {
             "windows": "✉ Mail wake in the conversation header edits rules and caps (Admin).",
-            "ios": "The iPhone app has no mail features to pick a rule's mailbox from."
+            "ios": "The iPhone app has no mail features to pick a rule's mailbox from.",
+            "web": "Rules only; no Wakes an hour or Turns in a row caps."
           },
+          "undrawn": "Windows offers it, but no wireframe draws it yet."
+        },
+        {
+          "id": "session-alarms",
+          "title": "Session alarms",
+          "description": "List the alarms that wake a session with a prompt at a set time, add one and cancel one.",
+          "api": [
+            "GET /sessions/{id}/alarms",
+            "POST /sessions/{id}/alarms",
+            "DELETE /sessions/{id}/alarms/{alarmId}"
+          ],
+          "support": {
+            "windows": "full",
+            "mac": "none",
+            "ios": "none",
+            "android": "none",
+            "quest": "none",
+            "web": "full"
+          },
+          "notes": {},
+          "undrawn": "Windows offers it, but no wireframe draws it yet."
+        },
+        {
+          "id": "publish-file",
+          "title": "Publish a file",
+          "description": "Upload a file from a conversation and get a public link to it.",
+          "api": [
+            "POST /sessions/{id}/files"
+          ],
+          "support": {
+            "windows": "full",
+            "mac": "none",
+            "ios": "none",
+            "android": "none",
+            "quest": "none",
+            "web": "full"
+          },
+          "notes": {},
           "undrawn": "Windows offers it, but no wireframe draws it yet."
         }
       ]
@@ -824,7 +896,8 @@
             "mac": "full",
             "ios": "full",
             "android": "full",
-            "quest": "full"
+            "quest": "full",
+            "web": "full"
           },
           "notes": {
             "android": "Filters by author or label only.",
@@ -840,17 +913,23 @@
           "description": "Open a PR on its description, checks, reviews, commits, linked issues and prior conversations.",
           "api": [
             "GET /pulls/{number}",
-            "GET /pulls/{number}/description"
+            "GET /pulls/{number}/description",
+            "GET /pulls/{number}/commits",
+            "GET /pulls/{number}/checks"
           ],
           "support": {
-            "windows": "partial",
-            "mac": "full",
-            "ios": "full",
-            "android": "full",
-            "quest": "full"
+            "windows": "full",
+            "mac": "partial",
+            "ios": "partial",
+            "android": "partial",
+            "quest": "partial",
+            "web": "full"
           },
           "notes": {
-            "windows": "Checks show only as passed/pending/failed counts and commits only as a count; the Checks and Commits tabs were retired."
+            "mac": "Checks and commits as counts only.",
+            "ios": "Checks and commits as counts only.",
+            "android": "Opens only the newest of the prior conversations, and none once the pull request is closed or merged.",
+            "quest": "Opens only the newest of the prior conversations, and none once the pull request is closed or merged."
           },
           "wireframes": [
             "pull-request"
@@ -868,7 +947,8 @@
             "mac": "full",
             "ios": "full",
             "android": "full",
-            "quest": "none"
+            "quest": "none",
+            "web": "full"
           },
           "notes": {
             "android": "Paged files pinned to head/base with expandable patches; no line numbers.",
@@ -892,7 +972,8 @@
             "mac": "full",
             "ios": "full",
             "android": "partial",
-            "quest": "partial"
+            "quest": "partial",
+            "web": "full"
           },
           "notes": {
             "android": "Review states from the overview only; no comments or inline review comments.",
@@ -908,6 +989,8 @@
           "description": "Serve a PR's branch and view the running app in an embedded browser, with Cloudflare Access handled.",
           "api": [
             "POST /pulls/{number}/serve",
+            "POST /sessions/{id}/serve",
+            "GET /sessions/{id}/preview",
             "GET /preview/access"
           ],
           "support": {
@@ -915,14 +998,15 @@
             "mac": "full",
             "ios": "full",
             "android": "full",
-            "quest": "full"
+            "quest": "full",
+            "web": "partial"
           },
           "notes": {
-            "windows": "Finds the Run session through /sessions and POST /sessions/{id}/serve; does not call GET /sessions/{id}/preview.",
             "mac": "Switches a running preview with POST /sessions/{id}/serve; never calls GET /sessions/{id}/preview.",
             "ios": "Switches a running preview with POST /sessions/{id}/serve; never calls GET /sessions/{id}/preview.",
             "android": "Preview opens in its own activity (WebView).",
-            "quest": "Preview opens in its own panel."
+            "quest": "Preview opens in its own panel.",
+            "web": "Opens in a tab of its own, not embedded; signing in to Cloudflare Access is the browser's. A stopped run is served again on its workspace only while it is idle; otherwise a new one is prepared."
           },
           "wireframes": [
             "pull-request",
@@ -934,14 +1018,17 @@
           "title": "Run default branch",
           "description": "Serve the project's default branch (with a run profile) from the project screen.",
           "api": [
-            "POST /branches/serve"
+            "POST /branches/serve",
+            "POST /sessions/{id}/serve",
+            "GET /sessions/{id}/preview"
           ],
           "support": {
             "windows": "full",
             "mac": "full",
             "ios": "full",
             "android": "none",
-            "quest": "none"
+            "quest": "none",
+            "web": "full"
           },
           "notes": {},
           "wireframes": [
@@ -953,17 +1040,23 @@
           "title": "Annotated preview feedback",
           "description": "Mark a point on a preview screenshot and send it to the agent as feedback.",
           "api": [
+            "GET /sessions/{id}/preview",
+            "GET /sessions/{id}/browser/screenshot",
             "POST /sessions/{id}/preview/feedback",
             "POST /uploads"
           ],
           "support": {
-            "windows": "none",
+            "windows": "full",
             "mac": "full",
             "ios": "none",
             "android": "none",
-            "quest": "none"
+            "quest": "none",
+            "web": "full"
           },
-          "notes": {}
+          "notes": {
+            "web": "On a picture of the run in its session's shared browser."
+          },
+          "undrawn": "Windows offers it, but no wireframe draws it yet."
         },
         {
           "id": "pr-errands",
@@ -979,7 +1072,8 @@
             "mac": "full",
             "ios": "full",
             "android": "full",
-            "quest": "full"
+            "quest": "full",
+            "web": "full"
           },
           "notes": {},
           "wireframes": [
@@ -1000,7 +1094,8 @@
             "mac": "full",
             "ios": "full",
             "android": "full",
-            "quest": "full"
+            "quest": "full",
+            "web": "full"
           },
           "notes": {
             "ios": "Also by swipe on the list row."
@@ -1025,9 +1120,12 @@
             "mac": "full",
             "ios": "full",
             "android": "none",
-            "quest": "none"
+            "quest": "none",
+            "web": "partial"
           },
-          "notes": {},
+          "notes": {
+            "web": "No Assign me: you add your own login to the assignees, where it is suggested."
+          },
           "wireframes": [
             "issue",
             "pull-request"
@@ -1045,7 +1143,8 @@
             "mac": "full",
             "ios": "full",
             "android": "none",
-            "quest": "none"
+            "quest": "none",
+            "web": "full"
           },
           "notes": {
             "windows": "Per project, a ✓ Review List tab on the project page."
@@ -1059,16 +1158,18 @@
           "title": "QA recordings",
           "description": "Play the videos a Record QA run captured.",
           "api": [
-            "GET /videos/*file"
+            "GET /videos/{file}"
           ],
           "support": {
-            "windows": "none",
+            "windows": "full",
             "mac": "full",
             "ios": "none",
             "android": "none",
-            "quest": "none"
+            "quest": "none",
+            "web": "full"
           },
-          "notes": {}
+          "notes": {},
+          "undrawn": "Windows offers it, but no wireframe draws it yet."
         }
       ]
     },
@@ -1082,18 +1183,21 @@
           "description": "Approve or deny agents' pending SSH commands and Slack posts.",
           "api": [
             "GET /attention",
+            "GET /ssh/requests",
             "POST /ssh/requests/{id}/decision",
+            "GET /slack/requests",
             "POST /slack/requests/{id}/decision"
           ],
           "support": {
-            "windows": "partial",
+            "windows": "full",
             "mac": "full",
             "ios": "full",
             "android": "none",
-            "quest": "none"
+            "quest": "none",
+            "web": "full"
           },
           "notes": {
-            "windows": "SSH approvals only, in the Findings screen via GET /ssh/requests; no Slack approvals and GET /attention is not used for them.",
+            "windows": "In the Findings screen.",
             "mac": "On ◉ Status (Waiting on you), Admin token.",
             "ios": "On the Status tab (Waiting on you), Admin token."
           },
@@ -1105,15 +1209,18 @@
           "description": "List the code reviews Briareus ran on a pull request with cost and findings, mark one handled or reopen it, and overrule a finding's verdict with a reason.",
           "api": [
             "GET /pulls/{number}/code-reviews",
-            "PATCH /pulls/{number}/code-reviews/{id}",
-            "PATCH /pulls/{number}/code-reviews/{id}/findings/{findingId}"
+            "PATCH /pulls/{number}/code-reviews/{reviewId}",
+            "PATCH /pulls/{number}/code-reviews/{reviewId}/findings/{findingId}",
+            "GET /pulls/{number}/code-review-decisions",
+            "PATCH /pulls/{number}/code-review-decisions/{decisionId}"
           ],
           "support": {
             "windows": "full",
             "mac": "full",
             "ios": "full",
             "android": "none",
-            "quest": "none"
+            "quest": "none",
+            "web": "full"
           },
           "notes": {},
           "undrawn": "Windows offers it, but no wireframe draws it yet."
@@ -1130,9 +1237,12 @@
             "mac": "full",
             "ios": "full",
             "android": "none",
-            "quest": "none"
+            "quest": "none",
+            "web": "partial"
           },
-          "notes": {},
+          "notes": {
+            "web": "No coverage: what the security pass looked at is not shown."
+          },
           "undrawn": "Windows offers it, but no wireframe draws it yet."
         },
         {
@@ -1140,6 +1250,7 @@
           "title": "Review approvals",
           "description": "See the human approvals a pull request's risk tier asks for, record your approval of the reviewed head with a note, or withdraw one of yours.",
           "api": [
+            "GET /pulls/{number}/approvals",
             "POST /pulls/{number}/approvals",
             "POST /pulls/{number}/approvals/{approvalId}/withdraw"
           ],
@@ -1148,7 +1259,8 @@
             "mac": "full",
             "ios": "full",
             "android": "none",
-            "quest": "none"
+            "quest": "none",
+            "web": "full"
           },
           "notes": {},
           "undrawn": "Windows offers it, but no wireframe draws it yet."
@@ -1166,11 +1278,31 @@
             "mac": "none",
             "ios": "none",
             "android": "none",
-            "quest": "none"
+            "quest": "none",
+            "web": "partial"
           },
           "notes": {
-            "windows": "A Security screen opened from Status."
+            "windows": "A Security screen opened from Status.",
+            "web": "Reads the first 100 open pull requests and says so when there are more."
           },
+          "undrawn": "Windows offers it, but no wireframe draws it yet."
+        },
+        {
+          "id": "review-quality",
+          "title": "Review quality",
+          "description": "See how a project's code reviews went over a window: rounds, verdicts, repeated findings, cost and waiting times.",
+          "api": [
+            "GET /review-quality"
+          ],
+          "support": {
+            "windows": "full",
+            "mac": "none",
+            "ios": "none",
+            "android": "none",
+            "quest": "none",
+            "web": "full"
+          },
+          "notes": {},
           "undrawn": "Windows offers it, but no wireframe draws it yet."
         }
       ]
@@ -1184,14 +1316,16 @@
           "title": "Issue list",
           "description": "List open issues with sub-issues under epics and answering PRs, filtered by author/assignee/label.",
           "api": [
-            "GET /pulls"
+            "GET /pulls",
+            "GET /issues"
           ],
           "support": {
             "windows": "full",
             "mac": "full",
             "ios": "full",
             "android": "partial",
-            "quest": "partial"
+            "quest": "partial",
+            "web": "full"
           },
           "notes": {
             "windows": "Load more pages past the first 100 through GET /issues.",
@@ -1217,7 +1351,8 @@
             "mac": "full",
             "ios": "full",
             "android": "partial",
-            "quest": "partial"
+            "quest": "partial",
+            "web": "full"
           },
           "notes": {
             "windows": "Opens in a side panel over the board/PR.",
@@ -1241,7 +1376,8 @@
             "mac": "full",
             "ios": "full",
             "android": "full",
-            "quest": "partial"
+            "quest": "partial",
+            "web": "full"
           },
           "notes": {
             "android": "Button on the issue page; also by voice (work_on_issue).",
@@ -1263,7 +1399,8 @@
             "mac": "full",
             "ios": "full",
             "android": "partial",
-            "quest": "none"
+            "quest": "none",
+            "web": "full"
           },
           "notes": {
             "android": "Close as completed only, after a confirmation; no not-planned or comment."
@@ -1285,7 +1422,8 @@
             "mac": "full",
             "ios": "none",
             "android": "partial",
-            "quest": "none"
+            "quest": "none",
+            "web": "full"
           },
           "notes": {
             "ios": "README: 'The GitHub Projects board stays on the Mac app.'",
@@ -1310,10 +1448,10 @@
             "mac": "full",
             "ios": "none",
             "android": "partial",
-            "quest": "none"
+            "quest": "none",
+            "web": "full"
           },
           "notes": {
-            "windows": "Does not call GET /repo/archive.",
             "mac": "Also downloads /repo/archive for a local index; never calls GET /commits/{sha}.",
             "android": "Default branch's tree only, files as plain monospace text without highlighting; no archive."
           },
@@ -1333,8 +1471,11 @@
           "description": "Browse Forge servers/sites for the project and edit deploy script and .env.",
           "api": [
             "GET /forge/accounts/{account}/servers",
+            "GET /forge/accounts/{account}/servers/{server}/sites",
             "GET /forge/accounts/{account}/servers/{server}/sites/{site}",
+            "GET /forge/accounts/{account}/servers/{server}/sites/{site}/env",
             "PUT /forge/accounts/{account}/servers/{server}/sites/{site}/env",
+            "GET /forge/accounts/{account}/servers/{server}/sites/{site}/deployment-script",
             "PUT /forge/accounts/{account}/servers/{server}/sites/{site}/deployment-script"
           ],
           "support": {
@@ -1342,7 +1483,8 @@
             "mac": "full",
             "ios": "full",
             "android": "none",
-            "quest": "none"
+            "quest": "none",
+            "web": "full"
           },
           "notes": {},
           "wireframes": [
@@ -1355,21 +1497,24 @@
           "description": "See deployments per environment and plan/dispatch a deploy.",
           "api": [
             "GET /deployments",
+            "GET /deployments/config",
             "POST /deployments/config",
             "POST /deployments/plan",
             "POST /deployments/dispatch",
             "POST /deployments/acknowledge"
           ],
           "support": {
-            "windows": "none",
+            "windows": "full",
             "mac": "full",
             "ios": "none",
             "android": "none",
-            "quest": "none"
+            "quest": "none",
+            "web": "full"
           },
           "notes": {
             "mac": "Never reads GET /deployments/config."
-          }
+          },
+          "undrawn": "Windows offers it, but no wireframe draws it yet."
         },
         {
           "id": "envoyer-deploy",
@@ -1378,19 +1523,26 @@
           "api": [
             "GET /settings/envoyer/accounts",
             "POST /settings/envoyer/accounts",
+            "PUT /settings/envoyer/accounts/{id}",
+            "DELETE /settings/envoyer/accounts/{id}",
             "GET /envoyer/accounts",
             "GET /envoyer/accounts/{id}/projects",
+            "GET /envoyer/accounts/{id}/projects/{project}",
+            "GET /envoyer/accounts/{id}/projects/{project}/servers",
             "GET /envoyer/accounts/{id}/projects/{project}/deployments",
+            "GET /envoyer/accounts/{id}/projects/{project}/deployments/{deployment}",
             "POST /envoyer/accounts/{id}/projects/{project}/deployments"
           ],
           "support": {
-            "windows": "none",
+            "windows": "full",
             "mac": "full",
             "ios": "none",
             "android": "none",
-            "quest": "none"
+            "quest": "none",
+            "web": "full"
           },
-          "notes": {}
+          "notes": {},
+          "undrawn": "Windows offers it, but no wireframe draws it yet."
         },
         {
           "id": "memories",
@@ -1406,13 +1558,15 @@
             "POST /memories/merge"
           ],
           "support": {
-            "windows": "none",
+            "windows": "full",
             "mac": "full",
             "ios": "none",
             "android": "none",
-            "quest": "none"
+            "quest": "none",
+            "web": "full"
           },
-          "notes": {}
+          "notes": {},
+          "undrawn": "Windows offers it, but no wireframe draws it yet."
         }
       ]
     },
@@ -1433,13 +1587,15 @@
             "mac": "full",
             "ios": "partial",
             "android": "partial",
-            "quest": "none"
+            "quest": "none",
+            "web": "full"
           },
           "notes": {
             "windows": "Needs an Admin token (/usage/all only); others are told so.",
             "ios": "iPad only: the iPhone has no Usage tab. Non-admin tokens see this month's own spend.",
             "android": "This month's cost, sessions, turns and tokens: all projects with an Admin token (/usage/all), else per project (/usage); no breakdowns, windows, filters or costliest sessions.",
-            "quest": "GET /usage is in the route table but no screen calls it."
+            "quest": "GET /usage is in the route table but no screen calls it.",
+            "web": "Non-admin tokens see this month's spend per project."
           },
           "wireframes": [
             "dashboard"
@@ -1458,11 +1614,13 @@
             "mac": "full",
             "ios": "partial",
             "android": "none",
-            "quest": "none"
+            "quest": "none",
+            "web": "full"
           },
           "notes": {
             "windows": "Dashboard's Usage remaining per account lists every provider account's quota windows (reads Admin /settings/providers), plus each provider's Settings Status tab.",
-            "ios": "Quota panel on the iPad-only Usage tab; on iPhone only per provider in Settings (Admin)."
+            "ios": "Quota panel on the iPad-only Usage tab; on iPhone only per provider in Settings (Admin).",
+            "web": "On Status, for an Admin token."
           },
           "wireframes": [
             "settings-providers"
@@ -1471,10 +1629,8 @@
         {
           "id": "resource-stats",
           "title": "Resource stats",
-          "description": "See what each open session costs the machine (CPU, memory, processes, workspace disk, the last hour) and a server dashboard of the machine, the Briareus process, its disks and every open session.",
+          "description": "See how the server is doing: the machine's CPU, memory and disks, the Briareus process on it, and the last hour.",
           "api": [
-            "GET /sessions/{id}/stats",
-            "GET /stats/sessions",
             "GET /stats/server"
           ],
           "support": {
@@ -1482,12 +1638,14 @@
             "mac": "full",
             "ios": "full",
             "android": "none",
-            "quest": "none"
+            "quest": "none",
+            "web": "full"
           },
           "notes": {
-            "windows": "Conversation Resources screen and a Server resources dashboard opened from Status.",
-            "mac": "Resources from the conversation header; the Server dashboard from ◉ Status.",
-            "ios": "Resources from the conversation's menu; the Server dashboard from the Status tab."
+            "windows": "The Server resources dashboard, opened from Status.",
+            "mac": "The Server dashboard from ◉ Status. Resources in the conversation header and the dashboard's Sessions tab are for the per-session readings the server dropped (core #399).",
+            "ios": "The Server dashboard from the Status tab. Resources in the conversation's menu and the dashboard's Sessions tab are for the per-session readings the server dropped (core #399).",
+            "web": "On Status."
           },
           "undrawn": "Windows offers it, but no wireframe draws it yet."
         },
@@ -1497,16 +1655,21 @@
           "description": "See CI success rate, failures and durations per day, repository and check, and page through recent runs, for every project or one.",
           "api": [
             "GET /stats/ci",
-            "GET /ci/runs"
+            "GET /ci/runs",
+            "GET /settings/ci-rates",
+            "PUT /settings/ci-rates"
           ],
           "support": {
             "windows": "full",
             "mac": "full",
             "ios": "full",
             "android": "none",
-            "quest": "none"
+            "quest": "none",
+            "web": "partial"
           },
-          "notes": {},
+          "notes": {
+            "web": "The success rate is only for the whole period; days, repositories and checks show their failures and durations."
+          },
           "undrawn": "Windows offers it, but no wireframe draws it yet."
         },
         {
@@ -1520,13 +1683,15 @@
             "DELETE /settings/ssh/servers/{id}/monitor-token"
           ],
           "support": {
-            "windows": "none",
+            "windows": "full",
             "mac": "full",
             "ios": "full",
             "android": "none",
-            "quest": "none"
+            "quest": "none",
+            "web": "full"
           },
-          "notes": {}
+          "notes": {},
+          "undrawn": "Windows offers it, but no wireframe draws it yet."
         }
       ]
     },
@@ -1543,19 +1708,22 @@
             "POST /settings/projects",
             "PUT /settings/projects/{id}",
             "DELETE /settings/projects/{id}",
-            "PUT /settings/projects/order"
+            "PUT /settings/projects/order",
+            "GET /settings/projects/{id}/backup",
+            "POST /settings/projects/{id}/backup"
           ],
           "support": {
-            "windows": "full",
-            "mac": "full",
-            "ios": "full",
+            "windows": "partial",
+            "mac": "partial",
+            "ios": "partial",
             "android": "none",
-            "quest": "none"
+            "quest": "none",
+            "web": "full"
           },
           "notes": {
-            "windows": "Includes the Code review tab's rules (security pass policy, outcome publishing, round limit).",
-            "mac": "Includes PR actions review rules (security pass, outcome publishing, benchmark, round limit) and printing.",
-            "ios": "Includes PR actions review rules (security pass, outcome publishing, benchmark, round limit) and printing."
+            "windows": "Includes the security pass policy and outcome publishing; no approval policy, review labels, prompt templates, WhatsApp, printing or Home Assistant tools, default workspace, Local session limit, automatic checkout updates or daily database backup.",
+            "mac": "Includes PR actions review rules (security pass, outcome publishing, benchmark) and printing; no approval policy, review labels, prompt templates, mail, WhatsApp or Home Assistant tools, default workspace, automatic checkout updates or database backup.",
+            "ios": "Includes PR actions review rules (security pass, outcome publishing, benchmark) and printing; no approval policy, review labels, prompt templates, mail, WhatsApp or Home Assistant tools, default workspace, automatic checkout updates or database backup."
           },
           "wireframes": [
             "settings-projects"
@@ -1569,7 +1737,9 @@
             "GET /settings/providers",
             "POST /settings/providers",
             "PUT /settings/providers/{id}",
+            "DELETE /settings/providers/{id}",
             "POST /settings/providers/test",
+            "POST /settings/providers/{id}/login",
             "POST /settings/providers/{id}/login/start",
             "POST /settings/providers/{id}/login/finish"
           ],
@@ -1578,7 +1748,8 @@
             "mac": "full",
             "ios": "full",
             "android": "none",
-            "quest": "none"
+            "quest": "none",
+            "web": "full"
           },
           "notes": {},
           "wireframes": [
@@ -1593,6 +1764,7 @@
             "GET /settings/ssh/servers",
             "POST /settings/ssh/servers",
             "PUT /settings/ssh/servers/{id}",
+            "DELETE /settings/ssh/servers/{id}",
             "GET /settings/ssh/servers/{id}/db-credentials"
           ],
           "support": {
@@ -1600,10 +1772,12 @@
             "mac": "full",
             "ios": "full",
             "android": "none",
-            "quest": "none"
+            "quest": "none",
+            "web": "full"
           },
           "notes": {
-            "windows": "Also sets SSH and sudo passwords (write-only)."
+            "windows": "Also sets SSH and sudo passwords (write-only).",
+            "web": "The stored database login can be replaced but never read: the app's own server refuses that route."
           },
           "wireframes": [
             "settings-servers"
@@ -1616,14 +1790,16 @@
           "api": [
             "GET /settings/forge/accounts",
             "POST /settings/forge/accounts",
-            "PUT /settings/forge/accounts/{id}"
+            "PUT /settings/forge/accounts/{id}",
+            "DELETE /settings/forge/accounts/{id}"
           ],
           "support": {
             "windows": "full",
             "mac": "full",
             "ios": "full",
             "android": "none",
-            "quest": "none"
+            "quest": "none",
+            "web": "full"
           },
           "notes": {},
           "wireframes": [
@@ -1637,16 +1813,22 @@
           "api": [
             "GET /settings/slack/workspaces",
             "POST /settings/slack/workspaces",
-            "PUT /settings/slack/workspaces/{id}"
+            "PUT /settings/slack/workspaces/{id}",
+            "DELETE /settings/slack/workspaces/{id}"
           ],
           "support": {
-            "windows": "none",
+            "windows": "partial",
             "mac": "full",
             "ios": "full",
             "android": "none",
-            "quest": "none"
+            "quest": "none",
+            "web": "full"
           },
-          "notes": {}
+          "notes": {
+            "windows": "A workspace's name, token and signing secret only; no projects, channels or approval.",
+            "web": "A workspace's projects, channels and approval are edited as JSON."
+          },
+          "undrawn": "Windows offers it, but no wireframe draws it yet."
         },
         {
           "id": "settings-mail",
@@ -1654,6 +1836,8 @@
           "description": "Connect, sync, relabel and disconnect mailboxes (Admin).",
           "api": [
             "GET /settings/mail/accounts",
+            "PUT /settings/mail/accounts/{id}",
+            "DELETE /settings/mail/accounts/{id}",
             "POST /settings/mail/accounts/connect",
             "POST /settings/mail/accounts/connect/finish",
             "POST /settings/mail/accounts/{id}/sync"
@@ -1663,7 +1847,8 @@
             "mac": "full",
             "ios": "none",
             "android": "none",
-            "quest": "none"
+            "quest": "none",
+            "web": "full"
           },
           "notes": {},
           "wireframes": [
@@ -1677,6 +1862,8 @@
           "api": [
             "GET /settings/mcp/servers",
             "POST /settings/mcp/servers",
+            "PUT /settings/mcp/servers/{id}",
+            "DELETE /settings/mcp/servers/{id}",
             "POST /settings/mcp/servers/{id}/connect",
             "POST /settings/mcp/servers/{id}/finish-sign-in"
           ],
@@ -1685,7 +1872,8 @@
             "mac": "full",
             "ios": "none",
             "android": "none",
-            "quest": "none"
+            "quest": "none",
+            "web": "full"
           },
           "notes": {},
           "wireframes": [
@@ -1701,20 +1889,24 @@
             "POST /maintenance",
             "GET /settings/workspaces",
             "POST /settings/workspaces/{slot}/clean",
+            "POST /settings/workspaces/{slot}/reset-setup",
             "GET /settings/templates",
             "PUT /settings/templates",
+            "GET /settings/projects/{id}/update",
             "POST /settings/projects/{id}/update"
           ],
           "support": {
-            "windows": "none",
+            "windows": "full",
             "mac": "full",
             "ios": "none",
             "android": "none",
-            "quest": "none"
+            "quest": "none",
+            "web": "full"
           },
           "notes": {
             "mac": "Also resets a workspace slot's setup (POST /settings/workspaces/{slot}/reset-setup)."
-          }
+          },
+          "undrawn": "Windows offers it, but no wireframe draws it yet."
         },
         {
           "id": "devices-tokens",
@@ -1726,14 +1918,16 @@
             "mac": "none",
             "ios": "none",
             "android": "none",
-            "quest": "none"
+            "quest": "none",
+            "web": "none"
           },
           "notes": {
-            "windows": "No /api/v1 route; tokens are issued on the server with npm run create-token. Its pairing and dashboard screens still tell you to create a token on the web dashboard, which no longer exists.",
+            "windows": "No /api/v1 route; tokens are issued on the server with npm run create-token.",
             "mac": "No /api/v1 route.",
             "ios": "No /api/v1 route.",
             "android": "No /api/v1 route.",
-            "quest": "No /api/v1 route."
+            "quest": "No /api/v1 route.",
+            "web": "No /api/v1 route."
           }
         },
         {
@@ -1751,7 +1945,8 @@
             "mac": "full",
             "ios": "full",
             "android": "none",
-            "quest": "none"
+            "quest": "none",
+            "web": "full"
           },
           "notes": {},
           "undrawn": "Windows offers it, but no wireframe draws it yet."
@@ -1769,9 +1964,12 @@
             "mac": "full",
             "ios": "full",
             "android": "none",
-            "quest": "none"
+            "quest": "none",
+            "web": "partial"
           },
-          "notes": {},
+          "notes": {
+            "web": "In a project's settings. No rate limits, and a refusal from GitHub does not name the account."
+          },
           "undrawn": "Windows offers it, but no wireframe draws it yet."
         },
         {
@@ -1787,13 +1985,15 @@
             "DELETE /me/home-assistant"
           ],
           "support": {
-            "windows": "none",
+            "windows": "full",
             "mac": "full",
             "ios": "full",
             "android": "none",
-            "quest": "none"
+            "quest": "none",
+            "web": "full"
           },
-          "notes": {}
+          "notes": {},
+          "undrawn": "Windows offers it, but no wireframe draws it yet."
         },
         {
           "id": "settings-sharing",
@@ -1805,13 +2005,17 @@
             "PUT /settings/shares"
           ],
           "support": {
-            "windows": "none",
+            "windows": "partial",
             "mac": "full",
             "ios": "full",
             "android": "none",
-            "quest": "none"
+            "quest": "none",
+            "web": "full"
           },
-          "notes": {}
+          "notes": {
+            "windows": "Projects and SSH servers only; not MCP servers, Forge or Envoyer accounts."
+          },
+          "undrawn": "Windows offers it, but no wireframe draws it yet."
         }
       ]
     },
@@ -1827,17 +2031,21 @@
             "GET /events"
           ],
           "support": {
-            "windows": "none",
+            "windows": "partial",
             "mac": "none",
             "ios": "none",
             "android": "full",
-            "quest": "full"
+            "quest": "full",
+            "web": "partial"
           },
           "notes": {
+            "windows": "For pinned conversations only, while the app runs.",
             "ios": "No push in the API (would need APNs); iOS can't hold /events open in the background.",
             "android": "Opt-in (Settings > Background notifications); a foreground service keeps /events open.",
-            "quest": "Foreground service keeps /events open."
-          }
+            "quest": "Foreground service keeps /events open.",
+            "web": "While the app is open in a tab, also a hidden one; with no tab open, decided against."
+          },
+          "undrawn": "Windows offers it, but no wireframe draws it yet."
         },
         {
           "id": "notification-reply",
@@ -1851,9 +2059,12 @@
             "mac": "none",
             "ios": "none",
             "android": "full",
-            "quest": "full"
+            "quest": "full",
+            "web": "none"
           },
-          "notes": {}
+          "notes": {
+            "web": "A click opens the conversation."
+          }
         },
         {
           "id": "status-overview",
@@ -1868,14 +2079,16 @@
             "mac": "full",
             "ios": "full",
             "android": "full",
-            "quest": "full"
+            "quest": "full",
+            "web": "full"
           },
           "notes": {
             "windows": "◉ Status shows Need you/Working/Ready counts and answers questions inline; refreshed by polling GET /sessions, not /events.",
             "mac": "◉ Status in the sidebar strip, its badge the count needing you; answers questions in place.",
             "ios": "Its own Status tab, badged with the count needing you; answers questions in place.",
             "android": "A Status tab (counts, answering in place, refresh), and a narrow status panel opened from the background notification.",
-            "quest": "Dedicated status panel."
+            "quest": "Dedicated status panel.",
+            "web": "Counts on Conversations; questions are answered on Waiting on you."
           },
           "undrawn": "Windows offers it, but no wireframe draws it yet."
         },
@@ -1892,7 +2105,8 @@
             "mac": "full",
             "ios": "full",
             "android": "none",
-            "quest": "none"
+            "quest": "none",
+            "web": "full"
           },
           "notes": {
             "mac": "For an Admin token.",
@@ -1916,17 +2130,19 @@
             "POST /sessions",
             "POST /sessions/{id}/messages",
             "POST /pulls/{number}/merge",
-            "POST /actions"
+            "POST /actions",
+            "POST /live-voice"
           ],
           "support": {
             "windows": "none",
             "mac": "none",
-            "ios": "none",
+            "ios": "partial",
             "android": "full",
-            "quest": "full"
+            "quest": "full",
+            "web": "none"
           },
           "notes": {
-            "ios": "Removed (realtime voice assistant dropped).",
+            "ios": "Hands-free from the Status tab, on the iPhone only and in Spanish: a GPT-Live call, paid by the server's OpenAI account, says how the conversations stand and what they ask. It reads and never acts, and shows no cost.",
             "android": "Across all projects and drives the app's screens; needs the user's own OpenAI key.",
             "quest": "Across all projects, and also drives the panels ('show me this PR')."
           }
@@ -1944,7 +2160,8 @@
             "mac": "none",
             "ios": "none",
             "android": "partial",
-            "quest": "partial"
+            "quest": "partial",
+            "web": "none"
           },
           "notes": {
             "ios": "Removed (hands-free conversation line dropped).",
@@ -1967,14 +2184,16 @@
             "mac": "n/a",
             "ios": "full",
             "android": "n/a",
-            "quest": "n/a"
+            "quest": "n/a",
+            "web": "n/a"
           },
           "notes": {
             "windows": "No CarPlay on Windows.",
             "mac": "No CarPlay on macOS.",
             "ios": "iOS 26.4 or later; dictation only, the app never speaks.",
             "android": "CarPlay is Apple-only; Android Auto would be a feature of its own.",
-            "quest": "No CarPlay or car integration on Quest."
+            "quest": "No CarPlay or car integration on Quest.",
+            "web": "No CarPlay in a browser."
           }
         }
       ]
@@ -1991,6 +2210,7 @@
             "GET /sessions/{id}/browser",
             "POST /sessions/{id}/browser",
             "DELETE /sessions/{id}/browser",
+            "GET /sessions/{id}/browser/screenshot",
             "GET /sessions/{id}/browser/stream",
             "POST /sessions/{id}/browser/input"
           ],
@@ -1999,13 +2219,15 @@
             "mac": "full",
             "ios": "full",
             "android": "none",
-            "quest": "none"
+            "quest": "none",
+            "web": "full"
           },
           "notes": {
             "windows": "Docks beside the conversation, resizes, expands or pops out to its own window.",
             "mac": "Docks/pops out like Windows; also uses GET /sessions/{id}/browser/screenshot.",
             "ios": "Full screen (no docking); on iPad also in a window of its own.",
-            "quest": "Not built."
+            "quest": "Not built.",
+            "web": "Docks beside the conversation."
           },
           "wireframes": [
             "browser",
@@ -2030,14 +2252,16 @@
             "mac": "full",
             "ios": "none",
             "android": "none",
-            "quest": "none"
+            "quest": "none",
+            "web": "none"
           },
           "notes": {
             "windows": "Per project tab and a global SSH servers page across projects.",
             "mac": "Local ssh accepts new host keys and refuses changed ones.",
             "ios": "Excluded (needs the Mac's ssh); possible with an embedded SSH library.",
             "android": "Not built; Android could embed an SSH client.",
-            "quest": "Not built; Android could embed an SSH client."
+            "quest": "Not built; Android could embed an SSH client.",
+            "web": "Decided against: a page cannot run the computer's ssh, and /api/v1 has no route for it."
           },
           "wireframes": [
             "project-ssh"
@@ -2055,12 +2279,14 @@
             "mac": "full",
             "ios": "none",
             "android": "none",
-            "quest": "none"
+            "quest": "none",
+            "web": "none"
           },
           "notes": {
             "ios": "Not built (needs local sftp).",
             "android": "Not built.",
-            "quest": "Not built."
+            "quest": "Not built.",
+            "web": "Decided against: a page cannot run the computer's ssh, and /api/v1 has no route for it."
           },
           "wireframes": [
             "project-sftp"
@@ -2078,9 +2304,12 @@
             "mac": "full",
             "ios": "none",
             "android": "none",
-            "quest": "none"
+            "quest": "none",
+            "web": "none"
           },
-          "notes": {},
+          "notes": {
+            "web": "Decided against: a page cannot run the computer's ssh, and /api/v1 has no route for it."
+          },
           "wireframes": [
             "project-db"
           ]
@@ -2089,74 +2318,34 @@
     },
     {
       "id": "inboxes",
-      "title": "Mail, WhatsApp & Slack",
+      "title": "WhatsApp",
       "features": [
-        {
-          "id": "mail-inbox",
-          "title": "Mail inbox",
-          "description": "Read synced mail across accounts with filters, search and threads, reply in plain text in the thread, and delete a message to provider trash.",
-          "api": [
-            "GET /settings/mail/accounts",
-            "GET /mail/messages",
-            "GET /mail/accounts/{account}/messages/{id}",
-            "DELETE /mail/accounts/{account}/messages/{id}",
-            "POST /mail/accounts/{account}/messages/{id}/reply"
-          ],
-          "support": {
-            "windows": "full",
-            "mac": "full",
-            "ios": "none",
-            "android": "none",
-            "quest": "none"
-          },
-          "notes": {
-            "windows": "Replies in the thread through the reply route."
-          },
-          "wireframes": [
-            "mail"
-          ]
-        },
         {
           "id": "whatsapp",
           "title": "WhatsApp",
-          "description": "Read and send WhatsApp chats.",
+          "description": "Link a phone's WhatsApp to the server for agent sessions to use: start it, scan the QR code, see its status and unlink it.",
           "api": [
             "GET /whatsapp/accounts",
-            "GET /whatsapp/accounts/{id}/conversations",
-            "POST /whatsapp/accounts/{id}/conversations/{chat}/messages"
-          ],
-          "support": {
-            "windows": "partial",
-            "mac": "partial",
-            "ios": "none",
-            "android": "none",
-            "quest": "none"
-          },
-          "notes": {
-            "windows": "Embeds web.whatsapp.com in WebView2; the server's /whatsapp API is not used.",
-            "mac": "Embeds WhatsApp Web; /whatsapp API not used."
-          },
-          "wireframes": [
-            "whatsapp"
-          ]
-        },
-        {
-          "id": "slack-inbox",
-          "title": "Slack inbox",
-          "description": "Read Slack conversations and threads, open DMs and send messages.",
-          "api": [
-            "GET /slack/workspaces/{id}/conversations",
-            "GET /slack/workspaces/{id}/conversations/{channel}/messages",
-            "POST /slack/workspaces/{id}/conversations/{channel}/messages"
+            "POST /whatsapp/accounts/{id}/start",
+            "GET /whatsapp/accounts/{id}/qr",
+            "POST /whatsapp/accounts/{id}/logout"
           ],
           "support": {
             "windows": "none",
             "mac": "none",
             "ios": "none",
             "android": "none",
-            "quest": "none"
+            "quest": "none",
+            "web": "full"
           },
-          "notes": {}
+          "notes": {
+            "windows": "Embeds web.whatsapp.com in WebView2, which links no phone to the server.",
+            "mac": "Embeds WhatsApp Web, which links no phone to the server.",
+            "web": "In Settings."
+          },
+          "wireframes": [
+            "whatsapp"
+          ]
         }
       ]
     },
@@ -2174,7 +2363,8 @@
             "mac": "full",
             "ios": "full",
             "android": "full",
-            "quest": "full"
+            "quest": "full",
+            "web": "full"
           },
           "notes": {
             "ios": "iPad only; iPhone is single-column.",
@@ -2194,12 +2384,14 @@
             "mac": "full",
             "ios": "full",
             "android": "partial",
-            "quest": "full"
+            "quest": "full",
+            "web": "n/a"
           },
           "notes": {
             "ios": "iPad only (Open in New Window); an iPhone has one window.",
             "android": "Preview, voice and status open as their own resizable activities; a conversation's pop-out button and notifications open it in the main window, not its own.",
-            "quest": "Conversations, preview, status and voice as separate panels."
+            "quest": "Conversations, preview, status and voice as separate panels.",
+            "web": "No native windows; any page opens in a tab or window of the browser."
           },
           "wireframes": [
             "conversation",
@@ -2220,10 +2412,12 @@
             "mac": "full",
             "ios": "full",
             "android": "full",
-            "quest": "none"
+            "quest": "none",
+            "web": "full"
           },
           "notes": {
-            "quest": "Dark only until Quest adopts the generated tokens and their light palette."
+            "quest": "Dark only until Quest adopts the generated tokens and their light palette.",
+            "web": "Also fixed to light or dark."
           },
           "undrawn": "Colours come from the tokens; the wireframes are drawn in greys."
         },
@@ -2241,7 +2435,8 @@
             "mac": "full",
             "ios": "full",
             "android": "none",
-            "quest": "none"
+            "quest": "none",
+            "web": "none"
           },
           "notes": {},
           "undrawn": "Windows offers it, but no wireframe draws it yet."
@@ -2256,11 +2451,13 @@
             "mac": "full",
             "ios": "none",
             "android": "none",
-            "quest": "none"
+            "quest": "none",
+            "web": "n/a"
           },
           "notes": {
             "windows": "Through Windows media sessions.",
-            "mac": "Through Apple Events and Core Audio."
+            "mac": "Through Apple Events and Core Audio.",
+            "web": "A page cannot see or control the system's media player."
           },
           "undrawn": "Windows offers it, but no wireframe draws it yet."
         }
@@ -2278,16 +2475,17 @@
             "GET /sessions"
           ],
           "support": {
-            "windows": "none",
+            "windows": "full",
             "mac": "none",
             "ios": "full",
             "android": "none",
-            "quest": "none"
+            "quest": "none",
+            "web": "full"
           },
           "notes": {
-            "windows": "README claims search, but no list filter exists in code (Ctrl+F only works inside a conversation).",
             "mac": "No sidebar search field."
-          }
+          },
+          "undrawn": "Windows offers it, but no wireframe draws it yet."
         },
         {
           "id": "find-in-transcript",
@@ -2299,7 +2497,8 @@
             "mac": "full",
             "ios": "full",
             "android": "none",
-            "quest": "none"
+            "quest": "none",
+            "web": "full"
           },
           "notes": {
             "ios": "Find in Conversation from the conversation's menu."
@@ -2323,10 +2522,12 @@
             "mac": "full",
             "ios": "none",
             "android": "none",
-            "quest": "none"
+            "quest": "none",
+            "web": "full"
           },
           "notes": {
-            "mac": "Adds Search Everywhere, Go to Declaration, Find Usages and regex search."
+            "mac": "Adds Search Everywhere, Go to Declaration, Find Usages and regex search.",
+            "web": "Go to File matches part of a path. The other finders read up to 5,000 files and 50 MB of text on each visit and spot declarations line by line, by their first words."
           },
           "wireframes": [
             "project-files"
@@ -2346,14 +2547,14 @@
             "GET /home-assistant"
           ],
           "support": {
-            "windows": "partial",
+            "windows": "full",
             "mac": "none",
             "ios": "none",
             "android": "none",
-            "quest": "none"
+            "quest": "none",
+            "web": "full"
           },
           "notes": {
-            "windows": "Settings → Smart home shows the connection state, for Admin tokens only; no form to connect your own Home Assistant (PUT /me/home-assistant), and its not-configured message names only the server variables, which serve the original operator.",
             "mac": "Only the personal Home Assistant connection (/me/home-assistant) is offered; see Personal connections.",
             "ios": "Only the personal Home Assistant connection (/me/home-assistant) is offered; see Personal connections."
           },
@@ -2374,10 +2575,11 @@
             "mac": "none",
             "ios": "none",
             "android": "none",
-            "quest": "none"
+            "quest": "none",
+            "web": "full"
           },
           "notes": {
-            "windows": "Polls entity states every ten seconds while visible. Admin tokens only, although the server allows read (and manage for actions and events)."
+            "windows": "Polls entity states every ten seconds while visible."
           },
           "wireframes": [
             "home-assistant"
@@ -2396,11 +2598,10 @@
             "mac": "none",
             "ios": "none",
             "android": "none",
-            "quest": "none"
+            "quest": "none",
+            "web": "full"
           },
-          "notes": {
-            "windows": "Admin tokens only, although the server allows read (and manage for actions and events)."
-          },
+          "notes": {},
           "wireframes": [
             "home-assistant-action",
             "home-assistant"
@@ -2418,11 +2619,10 @@
             "mac": "none",
             "ios": "none",
             "android": "none",
-            "quest": "none"
+            "quest": "none",
+            "web": "full"
           },
-          "notes": {
-            "windows": "Admin tokens only, although the server allows read (and manage for actions and events)."
-          },
+          "notes": {},
           "wireframes": [
             "home-assistant-event"
           ]
@@ -2443,14 +2643,16 @@
             "mac": "none",
             "ios": "none",
             "android": "none",
-            "quest": "none"
+            "quest": "none",
+            "web": "n/a"
           },
           "notes": {
             "windows": "Proposed This computer block with available CPU, memory, and battery readings.",
             "mac": "Same proposed desktop layout as Windows.",
             "ios": "Proposed This device block, battery first; omit metrics the OS cannot supply.",
             "quest": "Proposed This device block with headset.type sizing; omit unsupported metrics.",
-            "android": "Proposed This device block like iPhone, battery first; omit metrics the OS cannot supply."
+            "android": "Proposed This device block like iPhone, battery first; omit metrics the OS cannot supply.",
+            "web": "A page cannot read the computer's CPU or memory."
           },
           "wireframes": [
             "menu-status",
@@ -2461,16 +2663,6 @@
     }
   ],
   "unused_api": [
-    {
-      "group": "pulls",
-      "routes": [
-        "GET /pulls/{number}/commits",
-        "GET /pulls/{number}/checks",
-        "GET /pulls/{number}/code-review-decisions",
-        "PATCH /pulls/{number}/code-review-decisions/{decisionId}",
-        "GET /pulls/{number}/approvals"
-      ]
-    },
     {
       "group": "reviewBenchmarks",
       "routes": [
@@ -2489,88 +2681,9 @@
       ]
     },
     {
-      "group": "reviewQuality",
-      "routes": [
-        "GET /review-quality"
-      ]
-    },
-    {
-      "group": "session-files",
-      "routes": [
-        "POST /sessions/{id}/files"
-      ]
-    },
-    {
-      "group": "sessions",
-      "routes": [
-        "POST /sessions/{id}/btw",
-        "POST /sessions/{id}/qa-loop",
-        "POST /sessions/{id}/link-pr",
-        "GET /sessions/{id}/preview",
-        "GET /sessions/{id}/alarms",
-        "POST /sessions/{id}/alarms",
-        "DELETE /sessions/{id}/alarms/{alarmId}"
-      ],
-      "note": "Side questions, QA loop, linking a pull request, the preview record and session alarms."
-    },
-    {
       "group": "whatsapp",
       "routes": [
-        "GET /whatsapp/accounts",
-        "GET /whatsapp/accounts/{id}",
-        "POST /whatsapp/accounts/{id}/start",
-        "GET /whatsapp/accounts/{id}/qr",
-        "POST /whatsapp/accounts/{id}/logout",
-        "GET /whatsapp/accounts/{id}/conversations",
-        "GET /whatsapp/accounts/{id}/conversations/{chat}/messages",
-        "POST /whatsapp/accounts/{id}/conversations/{chat}/messages",
-        "POST /whatsapp/accounts/{id}/conversations/{chat}/read",
-        "GET /whatsapp/accounts/{id}/conversations/{chat}/messages/{message}/media"
-      ],
-      "note": "The WhatsApp screens on Windows and the Mac embed web.whatsapp.com instead."
-    },
-    {
-      "group": "slack",
-      "routes": [
-        "GET /slack/workspaces",
-        "GET /slack/workspaces/{id}/conversations",
-        "GET /slack/workspaces/{id}/conversations/{channel}",
-        "GET /slack/workspaces/{id}/people",
-        "POST /slack/workspaces/{id}/direct-messages",
-        "GET /slack/workspaces/{id}/conversations/{channel}/messages",
-        "GET /slack/workspaces/{id}/conversations/{channel}/threads/{ts}",
-        "GET /slack/workspaces/{id}/files/{file}",
-        "POST /slack/workspaces/{id}/conversations/{channel}/messages",
-        "POST /slack/workspaces/{id}/conversations/{channel}/read",
-        "GET /slack/workspaces/{id}/events",
-        "GET /slack/requests"
-      ]
-    },
-    {
-      "group": "deployments",
-      "routes": [
-        "GET /deployments/config"
-      ]
-    },
-    {
-      "group": "envoyer",
-      "routes": [
-        "GET /envoyer/accounts/{id}/projects/{project}",
-        "GET /envoyer/accounts/{id}/projects/{project}/deployments/{deployment}"
-      ]
-    },
-    {
-      "group": "settings.projects.backup",
-      "routes": [
-        "GET /settings/projects/{id}/backup",
-        "POST /settings/projects/{id}/backup"
-      ]
-    },
-    {
-      "group": "settings",
-      "routes": [
-        "GET /settings/ci-rates",
-        "PUT /settings/ci-rates"
+        "GET /whatsapp/accounts/{id}"
       ]
     }
   ],
@@ -2614,6 +2727,21 @@
       "id": "meeting-assistant",
       "title": "Meeting assistant",
       "reason": "Removed from Windows and the Mac in November 2026; no client offers it."
+    },
+    {
+      "id": "qa-loop",
+      "title": "QA loop toggle",
+      "reason": "Core #377 removed the automatic QA run on a session and `POST /sessions/{id}/qa-loop`."
+    },
+    {
+      "id": "mail-inbox",
+      "title": "Mail inbox",
+      "reason": "Core #384 removed the `/mail` routes that read, answered and deleted messages; connecting a mailbox stays (see Mail accounts)."
+    },
+    {
+      "id": "slack-inbox",
+      "title": "Slack inbox",
+      "reason": "Core #376 removed the routes that read and sent Slack messages; connecting a workspace stays (see Slack workspaces)."
     }
   ]
 }

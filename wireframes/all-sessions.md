@@ -2,7 +2,7 @@
 
 [Preview](all-sessions.svg) · [Editable scene](all-sessions.excalidraw)
 
-Add **All** as the first row in the project list, above the individual projects. Selecting it opens one combined conversation list headed **All**, with **All projects** as the back action, following the existing project-to-conversation navigation. This is a proposed shared client contract; this repository does not implement client navigation.
+Add **All** as the first row in the project list, above the individual projects. Selecting it opens one combined conversation list headed **All**, with **All projects** as the back action, following the existing project-to-conversation navigation. Windows and the web client have it, the web as **All projects** in its project menu; for the other clients this is a proposal.
 
 ## List behavior
 
