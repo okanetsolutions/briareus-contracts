@@ -1517,34 +1517,6 @@
           "undrawn": "Windows offers it, but no wireframe draws it yet."
         },
         {
-          "id": "envoyer-deploy",
-          "title": "Envoyer accounts & deployments",
-          "description": "Manage Envoyer accounts, list projects, servers and deployments, and trigger a deploy.",
-          "api": [
-            "GET /settings/envoyer/accounts",
-            "POST /settings/envoyer/accounts",
-            "PUT /settings/envoyer/accounts/{id}",
-            "DELETE /settings/envoyer/accounts/{id}",
-            "GET /envoyer/accounts",
-            "GET /envoyer/accounts/{id}/projects",
-            "GET /envoyer/accounts/{id}/projects/{project}",
-            "GET /envoyer/accounts/{id}/projects/{project}/servers",
-            "GET /envoyer/accounts/{id}/projects/{project}/deployments",
-            "GET /envoyer/accounts/{id}/projects/{project}/deployments/{deployment}",
-            "POST /envoyer/accounts/{id}/projects/{project}/deployments"
-          ],
-          "support": {
-            "windows": "full",
-            "mac": "full",
-            "ios": "none",
-            "android": "none",
-            "quest": "none",
-            "web": "full"
-          },
-          "notes": {},
-          "undrawn": "Windows offers it, but no wireframe draws it yet."
-        },
-        {
           "id": "memories",
           "title": "Agent memories",
           "description": "List, edit, add and delete what agents remember; health report to verify/merge (Admin).",
@@ -2013,7 +1985,7 @@
             "web": "full"
           },
           "notes": {
-            "windows": "Projects and SSH servers only; not MCP servers, Forge or Envoyer accounts."
+            "windows": "Projects and SSH servers only; not MCP servers or Forge accounts."
           },
           "undrawn": "Windows offers it, but no wireframe draws it yet."
         }
@@ -2746,6 +2718,11 @@
       "id": "slack-inbox",
       "title": "Slack inbox",
       "reason": "Core #376 removed the routes that read and sent Slack messages; connecting a workspace stays (see Slack workspaces)."
+    },
+    {
+      "id": "envoyer-deploy",
+      "title": "Envoyer accounts & deployments",
+      "reason": "The native Laravel Envoyer integration was removed from the server and every client in December 2026; Laravel Forge stays (see Laravel Forge sites)."
     }
   ]
 }

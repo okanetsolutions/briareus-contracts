@@ -39,7 +39,7 @@ Tokens are in the [DTCG format](https://www.designtokens.org/tr/drafts/format/) 
 
 ## Features
 
-[FEATURES.md](FEATURES.md) shows, for each of the 109 tracked features, including the proposed menu status widget, whether Windows, the Mac, iPhone/iPad, Android, Quest and the web have it in full, in part, not at all, or cannot (n/a). It also lists the features the server or every client dropped (with any calls a client still carries for them), and the server routes no client calls. It is generated from [features/features.json](features/features.json): when a client gains or loses a feature, update the JSON in the same change and run `npm run build`.
+[FEATURES.md](FEATURES.md) shows, for each of the 108 tracked features, including the proposed menu status widget, whether Windows, the Mac, iPhone/iPad, Android, Quest and the web have it in full, in part, not at all, or cannot (n/a). It also lists the features the server or every client dropped (with any calls a client still carries for them), and the server routes no client calls. It is generated from [features/features.json](features/features.json): when a client gains or loses a feature, update the JSON in the same change and run `npm run build`.
 
 ## Changing a token
 
