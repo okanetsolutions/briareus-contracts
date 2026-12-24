@@ -28,11 +28,11 @@
             "ios": "full",
             "android": "full",
             "quest": "full",
-            "web": "full"
+            "web": "partial"
           },
           "notes": {
             "ios": "CarPlay cannot pair; the phone does.",
-            "web": "Asks for the server's address and the token, for any Briareus server on the public internet; the app's own server keeps both in an encrypted session, and the browser never holds the token."
+            "web": "Not in the OS secure store: the app's own server keeps the address and the token in an encrypted session, and the browser never holds the token. Any Briareus server on the public internet."
           },
           "wireframes": [
             "pairing"
@@ -1121,9 +1121,11 @@
             "ios": "full",
             "android": "none",
             "quest": "none",
-            "web": "full"
+            "web": "partial"
           },
-          "notes": {},
+          "notes": {
+            "web": "No Assign me: you add your own login to the assignees, where it is suggested."
+          },
           "wireframes": [
             "issue",
             "pull-request"
@@ -1236,9 +1238,11 @@
             "ios": "full",
             "android": "none",
             "quest": "none",
-            "web": "full"
+            "web": "partial"
           },
-          "notes": {},
+          "notes": {
+            "web": "No coverage: what the security pass looked at is not shown."
+          },
           "undrawn": "Windows offers it, but no wireframe draws it yet."
         },
         {
@@ -1275,10 +1279,11 @@
             "ios": "none",
             "android": "none",
             "quest": "none",
-            "web": "full"
+            "web": "partial"
           },
           "notes": {
-            "windows": "A Security screen opened from Status."
+            "windows": "A Security screen opened from Status.",
+            "web": "Reads the first 100 open pull requests and says so when there are more."
           },
           "undrawn": "Windows offers it, but no wireframe draws it yet."
         },
@@ -1660,9 +1665,11 @@
             "ios": "full",
             "android": "none",
             "quest": "none",
-            "web": "full"
+            "web": "partial"
           },
-          "notes": {},
+          "notes": {
+            "web": "The success rate is only for the whole period; days, repositories and checks show their failures and durations."
+          },
           "undrawn": "Windows offers it, but no wireframe draws it yet."
         },
         {
@@ -1958,9 +1965,11 @@
             "ios": "full",
             "android": "none",
             "quest": "none",
-            "web": "full"
+            "web": "partial"
           },
-          "notes": {},
+          "notes": {
+            "web": "In a project's settings. No rate limits, and a refusal from GitHub does not name the account."
+          },
           "undrawn": "Windows offers it, but no wireframe draws it yet."
         },
         {
