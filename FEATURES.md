@@ -7,9 +7,9 @@ What each Briareus client offers, feature by feature, against the server API (/a
 
 | | Windows | Mac | iPhone/iPad | Android | Quest | Web |
 | --- | --- | --- | --- | --- | --- | --- |
-| ● full | 97 | 86 | 65 | 32 | 27 | 83 |
+| ● full | 97 | 86 | 65 | 32 | 27 | 82 |
 | ◐ partial | 5 | 2 | 6 | 12 | 8 | 13 |
-| · none | 6 | 20 | 37 | 64 | 73 | 8 |
+| · none | 6 | 20 | 37 | 64 | 73 | 9 |
 | – n/a | 1 | 1 | 1 | 1 | 1 | 5 |
 
 ## Connection & pairing
@@ -186,7 +186,7 @@ What each Briareus client offers, feature by feature, against the server API (/a
 
 | Feature | Windows | Mac | iPhone/iPad | Android | Quest | Web | Notes |
 | --- | :---: | :---: | :---: | :---: | :---: | :---: | --- |
-| **WhatsApp**<br>Link a phone's WhatsApp to the server for agent sessions to use: start it, scan the QR code, see its status and unlink it. Wireframe: [whatsapp](wireframes/whatsapp.svg) | · | · | · | · | · | ● | **Windows:** Embeds web.whatsapp.com in WebView2, which links no phone to the server. **Mac:** Embeds WhatsApp Web, which links no phone to the server. **Web:** In Settings. |
+| **WhatsApp**<br>Link a phone's WhatsApp to the server for agent sessions to use: start it, scan the QR code, see its status and unlink it. Wireframe: [whatsapp](wireframes/whatsapp.svg) | · | · | · | · | · | · | **Windows:** Embeds web.whatsapp.com in WebView2, which links no phone to the server. **Mac:** Embeds WhatsApp Web, which links no phone to the server. **Web:** Decided against: the web client does not need to link a phone. |
 
 ## Multi-window & layout
 
@@ -242,4 +242,4 @@ Features the server or every client has dropped.
 ## Server routes no client calls
 
 - **reviewBenchmarks:** `GET /review-benchmarks/cases`, `POST /review-benchmarks/cases`, `PUT /review-benchmarks/cases/{caseId}`, `POST /review-benchmarks/cases/{caseId}/retire`, `POST /review-benchmarks/cases/{caseId}/adjudications`, `GET /review-benchmarks/runs`, `POST /review-benchmarks/runs`, `GET /review-benchmarks/runs/{runId}`, `POST /review-benchmarks/runs/{runId}/cancel`, `PUT /review-benchmarks/runs/{runId}/results/{resultId}/judgments/{findingId}`, `DELETE /review-benchmarks/runs/{runId}/results/{resultId}/judgments/{findingId}`, `GET /review-benchmarks/compare`
-- **whatsapp:** `GET /whatsapp/accounts/{id}`
+- **whatsapp:** `GET /whatsapp/accounts`, `GET /whatsapp/accounts/{id}`, `POST /whatsapp/accounts/{id}/start`, `GET /whatsapp/accounts/{id}/qr`, `POST /whatsapp/accounts/{id}/logout`
