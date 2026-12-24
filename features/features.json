@@ -1,6 +1,6 @@
 {
-  "$description": "What each Briareus client offers, feature by feature, against the server API (/api/v1). Support is full, partial, none, or n/a (the platform cannot, not merely does not). The Windows and web columns were audited from the clients' code on 2026-12-23 (briareus-rust a0ede16; briareus-web 4f1dc4b with its open pull requests c473329, aa428ff, a7208c9 and 70bb884) and against the server's /api/v1 at core d43990b; the other columns are from the audit of 2026-11-21 (briareus-swift 385471c, briareus-android 84d2832, briareus-quest 28619fb, core c749e2a). Update it in the same pull request that adds or removes a feature in a client.",
-  "audited": "2026-12-23",
+  "$description": "What each Briareus client offers, feature by feature, against the server API (/api/v1). Support is full, partial, none, or n/a (the platform cannot, not merely does not). The Windows column was audited from the client's code on 2026-12-23 (briareus-rust a0ede16) and the web column on 2026-12-24 (briareus-web 1239b3ca), both against the server's /api/v1 at core d43990b; the other columns are from the audit of 2026-11-21 (briareus-swift 385471c, briareus-android 84d2832, briareus-quest 28619fb, core c749e2a). Update it in the same pull request that adds or removes a feature in a client.",
+  "audited": "2026-12-24",
   "clients": [
     "windows",
     "mac",
@@ -28,11 +28,11 @@
             "ios": "full",
             "android": "full",
             "quest": "full",
-            "web": "partial"
+            "web": "full"
           },
           "notes": {
             "ios": "CarPlay cannot pair; the phone does.",
-            "web": "Asks for the token only; the server's address is set where the app is deployed. The app's own server keeps the token encrypted, never the browser."
+            "web": "Asks for the server's address and the token, for any Briareus server on the public internet; the app's own server keeps both in an encrypted session, and the browser never holds the token."
           },
           "wireframes": [
             "pairing"
@@ -1019,7 +1019,7 @@
             "ios": "Switches a running preview with POST /sessions/{id}/serve; never calls GET /sessions/{id}/preview.",
             "android": "Preview opens in its own activity (WebView).",
             "quest": "Preview opens in its own panel.",
-            "web": "Opens in a tab of its own, not embedded; signing in to Cloudflare Access is the browser's."
+            "web": "Opens in a tab of its own, not embedded; signing in to Cloudflare Access is the browser's. A stopped run is served again on its workspace only while it is idle; otherwise a new one is prepared."
           },
           "wireframes": [
             "pull-request",
@@ -1062,7 +1062,9 @@
             "quest": "none",
             "web": "full"
           },
-          "notes": {},
+          "notes": {
+            "web": "On a picture of the run in its session's shared browser."
+          },
           "undrawn": "Windows offers it, but no wireframe draws it yet."
         },
         {
@@ -2057,7 +2059,8 @@
             "mac": "◉ Status in the sidebar strip, its badge the count needing you; answers questions in place.",
             "ios": "Its own Status tab, badged with the count needing you; answers questions in place.",
             "android": "A Status tab (counts, answering in place, refresh), and a narrow status panel opened from the background notification.",
-            "quest": "Dedicated status panel."
+            "quest": "Dedicated status panel.",
+            "web": "Counts on Conversations; questions are answered on Waiting on you."
           },
           "undrawn": "Windows offers it, but no wireframe draws it yet."
         },
@@ -2541,7 +2544,8 @@
             "web": "full"
           },
           "notes": {
-            "mac": "Adds Search Everywhere, Go to Declaration, Find Usages and regex search."
+            "mac": "Adds Search Everywhere, Go to Declaration, Find Usages and regex search.",
+            "web": "Go to File matches part of a path. The other finders read up to 5,000 files and 50 MB of text on each visit and spot declarations line by line, by their first words."
           },
           "wireframes": [
             "project-files"
