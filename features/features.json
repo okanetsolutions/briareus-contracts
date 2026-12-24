@@ -1,5 +1,5 @@
 {
-  "$description": "What each Briareus client offers, feature by feature, against the server API (/api/v1). Support is full, partial, none, or n/a (the platform cannot, not merely does not). The Windows column was audited from the client's code on 2026-12-23 (briareus-rust a0ede16) and the web column on 2026-12-24 (briareus-web 1239b3ca), both against the server's /api/v1 at core d43990b; the other columns are from the audit of 2026-11-21 (briareus-swift 385471c, briareus-android 84d2832, briareus-quest 28619fb, core c749e2a). Update it in the same pull request that adds or removes a feature in a client.",
+  "$description": "What each Briareus client offers, feature by feature, against the server API (/api/v1). Support is full, partial, none, or n/a (the platform cannot, not merely does not). The Windows column was audited from the client's code on 2026-12-23 (briareus-rust a0ede16) and the web column on 2026-12-24 (briareus-web 1239b3ca), both against the server's /api/v1 at core d43990b; the other columns are from the audit of 2026-11-21 (briareus-swift 385471c, briareus-android 84d2832, briareus-quest 28619fb, core c749e2a). Of those columns, only the rows whose description or routes pull request #16 changed were checked again on 2026-12-24, with the routes no client calls and the retired features (briareus-swift ef9959e, briareus-android 68a3f9f, briareus-quest 5928f5d). Update it in the same pull request that adds or removes a feature in a client.",
   "audited": "2026-12-24",
   "clients": [
     "windows",
@@ -919,13 +919,18 @@
           ],
           "support": {
             "windows": "full",
-            "mac": "full",
-            "ios": "full",
-            "android": "full",
-            "quest": "full",
+            "mac": "partial",
+            "ios": "partial",
+            "android": "partial",
+            "quest": "partial",
             "web": "full"
           },
-          "notes": {},
+          "notes": {
+            "mac": "Checks and commits as counts only.",
+            "ios": "Checks and commits as counts only.",
+            "android": "Opens only the newest of the prior conversations, and none once the pull request is closed or merged.",
+            "quest": "Opens only the newest of the prior conversations, and none once the pull request is closed or merged."
+          },
           "wireframes": [
             "pull-request"
           ]
@@ -1702,16 +1707,16 @@
           ],
           "support": {
             "windows": "partial",
-            "mac": "full",
-            "ios": "full",
+            "mac": "partial",
+            "ios": "partial",
             "android": "none",
             "quest": "none",
             "web": "full"
           },
           "notes": {
             "windows": "Includes the security pass policy and outcome publishing; no approval policy, review labels, prompt templates, WhatsApp, printing or Home Assistant tools, default workspace, Local session limit, automatic checkout updates or daily database backup.",
-            "mac": "Includes PR actions review rules (security pass, outcome publishing, benchmark, round limit) and printing.",
-            "ios": "Includes PR actions review rules (security pass, outcome publishing, benchmark, round limit) and printing."
+            "mac": "Includes PR actions review rules (security pass, outcome publishing, benchmark) and printing; no approval policy, review labels, prompt templates, mail, WhatsApp or Home Assistant tools, default workspace, automatic checkout updates or database backup.",
+            "ios": "Includes PR actions review rules (security pass, outcome publishing, benchmark) and printing; no approval policy, review labels, prompt templates, mail, WhatsApp or Home Assistant tools, default workspace, automatic checkout updates or database backup."
           },
           "wireframes": [
             "settings-projects"
@@ -2116,18 +2121,19 @@
             "POST /sessions",
             "POST /sessions/{id}/messages",
             "POST /pulls/{number}/merge",
-            "POST /actions"
+            "POST /actions",
+            "POST /live-voice"
           ],
           "support": {
             "windows": "none",
             "mac": "none",
-            "ios": "none",
+            "ios": "partial",
             "android": "full",
             "quest": "full",
             "web": "none"
           },
           "notes": {
-            "ios": "Removed (realtime voice assistant dropped).",
+            "ios": "Hands-free from the Status tab, on the iPhone only and in Spanish: a GPT-Live call, paid by the server's OpenAI account, says how the conversations stand and what they ask. It reads and never acts, and shows no cost.",
             "android": "Across all projects and drives the app's screens; needs the user's own OpenAI key.",
             "quest": "Across all projects, and also drives the panels ('show me this PR')."
           }
@@ -2666,12 +2672,6 @@
       ]
     },
     {
-      "group": "liveVoice",
-      "routes": [
-        "POST /live-voice"
-      ]
-    },
-    {
       "group": "whatsapp",
       "routes": [
         "GET /whatsapp/accounts/{id}"
@@ -2722,20 +2722,12 @@
     {
       "id": "qa-loop",
       "title": "QA loop toggle",
-      "reason": "Core #377 removed the automatic QA run on a session and `POST /sessions/{id}/qa-loop`.",
-      "leftovers": {
-        "mac": "`qa_loop` is in the core table but unused.",
-        "ios": "`qa_loop` is in the core table but unused."
-      }
+      "reason": "Core #377 removed the automatic QA run on a session and `POST /sessions/{id}/qa-loop`."
     },
     {
       "id": "mail-inbox",
       "title": "Mail inbox",
-      "reason": "Core #384 removed the `/mail` routes that read, answered and deleted messages; connecting a mailbox stays (see Mail accounts).",
-      "leftovers": {
-        "mac": "The Mail screen and its four `/mail` calls.",
-        "ios": "The four `/mail` calls are in the core table but unused."
-      }
+      "reason": "Core #384 removed the `/mail` routes that read, answered and deleted messages; connecting a mailbox stays (see Mail accounts)."
     },
     {
       "id": "slack-inbox",
