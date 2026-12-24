@@ -7,9 +7,9 @@ What each Briareus client offers, feature by feature, against the server API (/a
 
 | | Windows | Mac | iPhone/iPad | Android | Quest | Web |
 | --- | --- | --- | --- | --- | --- | --- |
-| ● full | 97 | 86 | 65 | 32 | 27 | 82 |
+| ● full | 96 | 85 | 65 | 32 | 27 | 81 |
 | ◐ partial | 5 | 2 | 6 | 12 | 8 | 13 |
-| · none | 6 | 20 | 37 | 64 | 73 | 9 |
+| · none | 6 | 20 | 36 | 63 | 72 | 9 |
 | – n/a | 1 | 1 | 1 | 1 | 1 | 5 |
 
 ## Connection & pairing
@@ -120,7 +120,6 @@ What each Briareus client offers, feature by feature, against the server API (/a
 | --- | :---: | :---: | :---: | :---: | :---: | :---: | --- |
 | **Laravel Forge sites**<br>Browse Forge servers/sites for the project and edit deploy script and .env. Wireframe: [project-deploy](wireframes/project-deploy.svg) | ● | ● | ● | · | · | ● |  |
 | **GitHub deployments**<br>See deployments per environment and plan/dispatch a deploy. Wireframe: not drawn yet. | ● | ● | · | · | · | ● | **Mac:** Never reads GET /deployments/config. |
-| **Envoyer accounts & deployments**<br>Manage Envoyer accounts, list projects, servers and deployments, and trigger a deploy. Wireframe: not drawn yet. | ● | ● | · | · | · | ● |  |
 | **Agent memories**<br>List, edit, add and delete what agents remember; health report to verify/merge (Admin). Wireframe: not drawn yet. | ● | ● | · | · | · | ● |  |
 
 ## Usage dashboard
@@ -149,7 +148,7 @@ What each Briareus client offers, feature by feature, against the server API (/a
 | **GitHub accounts**<br>Manage the GitHub accounts projects use, each with a write-only token and the projects it serves (Admin). Wireframe: not drawn yet. | ● | ● | ● | · | · | ● |  |
 | **Project GitHub account and health**<br>See which GitHub account serves a project, name it in GitHub refusals, and check its token, scopes, repository access and rate limits. Wireframe: not drawn yet. | ● | ● | ● | · | · | ◐ | **Web:** In a project's settings. No rate limits, and a refusal from GitHub does not name the account. |
 | **Personal connections**<br>Connect or disconnect your own GitHub account and Home Assistant with write-only tokens. Wireframe: not drawn yet. | ● | ● | ● | · | · | ● |  |
-| **Sharing**<br>Grant members access to a project or registered service by saving its membership (Admin). Wireframe: not drawn yet. | ◐ | ● | ● | · | · | ● | **Windows:** Projects and SSH servers only; not MCP servers, Forge or Envoyer accounts. |
+| **Sharing**<br>Grant members access to a project or registered service by saving its membership (Admin). Wireframe: not drawn yet. | ◐ | ● | ● | · | · | ● | **Windows:** Projects and SSH servers only; not MCP servers or Forge accounts. |
 
 ## Notifications & attention
 
@@ -238,6 +237,7 @@ Features the server or every client has dropped.
 | **QA loop toggle** | Core #377 removed the automatic QA run on a session and `POST /sessions/{id}/qa-loop`. |
 | **Mail inbox** | Core #384 removed the `/mail` routes that read, answered and deleted messages; connecting a mailbox stays (see Mail accounts). |
 | **Slack inbox** | Core #376 removed the routes that read and sent Slack messages; connecting a workspace stays (see Slack workspaces). |
+| **Envoyer accounts & deployments** | The native Laravel Envoyer integration was removed from the server and every client in December 2026; Laravel Forge stays (see Laravel Forge sites). |
 
 ## Server routes no client calls
 
