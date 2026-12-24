@@ -7,9 +7,9 @@ What each Briareus client offers, feature by feature, against the server API (/a
 
 | | Windows | Mac | iPhone/iPad | Android | Quest | Web |
 | --- | --- | --- | --- | --- | --- | --- |
-| ● full | 96 | 89 | 67 | 33 | 28 | 87 |
-| ◐ partial | 7 | 1 | 3 | 11 | 7 | 8 |
-| · none | 8 | 21 | 41 | 67 | 76 | 12 |
+| ● full | 97 | 88 | 67 | 33 | 28 | 89 |
+| ◐ partial | 5 | 1 | 3 | 11 | 7 | 7 |
+| · none | 6 | 19 | 38 | 64 | 73 | 8 |
 | – n/a | 1 | 1 | 1 | 1 | 1 | 5 |
 
 ## Connection & pairing
@@ -68,7 +68,6 @@ What each Briareus client offers, feature by feature, against the server API (/a
 | **Close, reopen, delete**<br>Close a session, reopen it later, or delete it. Wireframe: [conversation](wireframes/conversation.svg) | ● | ● | ● | ● | ● | ● |  |
 | **Rename**<br>Rename a session. Wireframe: [conversation](wireframes/conversation.svg) | ● | ● | ● | ● | · | ● | **Quest:** No PATCH /sessions route in the client. |
 | **Compact and clear**<br>Compact a session's context or clear its transcript. Wireframe: [conversation](wireframes/conversation.svg) | ● | ● | ● | ● | · | ● | **Android:** Each behind a confirmation. |
-| **QA loop toggle**<br>Arm an automatic QA run on a session. | · | · | · | · | · | · | **Windows:** The server dropped it (core #377). **Mac:** qa_loop is in the core table but unused. **iPhone/iPad:** qa_loop is in the core table but unused. **Web:** The server dropped it (core #377). |
 | **Link a pull request**<br>Attach a PR to a session after the server checks the branch. Wireframe: not drawn yet. | ● | · | · | · | · | ● | **Mac:** link_pr is in the core table but unused. **iPhone/iPad:** link_pr is in the core table but unused. |
 | **Recover interrupted session**<br>Inspect what an interrupted session left in its workspace and resume from it. Wireframe: not drawn yet. | ● | ● | · | · | · | ● | **Windows:** Admin token. **Mac:** Admin token. **Web:** Admin token. |
 | **Session webhook**<br>Arm a session's webhook, set caps (Turns in a row 0 for no limit), copy URLs/keys and rotate keys (Admin). Wireframe: [webhook](wireframes/webhook.svg) | ● | ● | ● | · | · | ● | **Windows:** Turns in a row now takes 0 to 1000, 0 for no limit. |
@@ -130,7 +129,7 @@ What each Briareus client offers, feature by feature, against the server API (/a
 | --- | :---: | :---: | :---: | :---: | :---: | :---: | --- |
 | **Spend dashboard**<br>See spend over a window by project, activity, provider and model, with costliest sessions and filters. Wireframe: [dashboard](wireframes/dashboard.svg) | ● | ● | ◐ | ◐ | · | ● | **Windows:** Needs an Admin token (/usage/all only); others are told so. **iPhone/iPad:** iPad only: the iPhone has no Usage tab. Non-admin tokens see this month's own spend. **Android:** This month's cost, sessions, turns and tokens: all projects with an Admin token (/usage/all), else per project (/usage); no breakdowns, windows, filters or costliest sessions. **Quest:** GET /usage is in the route table but no screen calls it. **Web:** Non-admin tokens see this month's spend per project. |
 | **Provider quotas**<br>See each provider account's login state and quota windows. Wireframe: [settings-providers](wireframes/settings-providers.svg) | ● | ● | ◐ | · | · | ● | **Windows:** Dashboard's Usage remaining per account lists every provider account's quota windows (reads Admin /settings/providers), plus each provider's Settings Status tab. **iPhone/iPad:** Quota panel on the iPad-only Usage tab; on iPhone only per provider in Settings (Admin). **Web:** On Status, for an Admin token. |
-| **Resource stats**<br>See what each open session costs the machine (CPU, memory, processes, workspace disk, the last hour) and a server dashboard of the machine, the Briareus process, its disks and every open session. Wireframe: not drawn yet. | ◐ | ● | ● | · | · | ◐ | **Windows:** Only the Server resources dashboard, opened from Status; the server dropped the per-session readings (core #399). **Mac:** Resources from the conversation header; the Server dashboard from ◉ Status. **iPhone/iPad:** Resources from the conversation's menu; the Server dashboard from the Status tab. **Web:** Only the server dashboard, on Status; the server dropped the per-session readings (core #399). |
+| **Resource stats**<br>See how the server is doing: the machine's CPU, memory and disks, the Briareus process on it, and the last hour. Wireframe: not drawn yet. | ● | ● | ● | · | · | ● | **Windows:** The Server resources dashboard, opened from Status. **Mac:** The Server dashboard from ◉ Status. Resources in the conversation header and the dashboard's Sessions tab are for the per-session readings the server dropped (core #399). **iPhone/iPad:** The Server dashboard from the Status tab. Resources in the conversation's menu and the dashboard's Sessions tab are for the per-session readings the server dropped (core #399). **Web:** On Status. |
 | **CI/CD statistics**<br>See CI success rate, failures and durations per day, repository and check, and page through recent runs, for every project or one. Wireframe: not drawn yet. | ● | ● | ● | · | · | ● |  |
 | **SSH host monitoring**<br>List registered SSH hosts with current resources and a 24-hour history, switch monitoring on or off, and issue or revoke a host's telemetry credential (Admin). Wireframe: not drawn yet. | ● | ● | ● | · | · | ● |  |
 
@@ -183,13 +182,11 @@ What each Briareus client offers, feature by feature, against the server API (/a
 | **SFTP file browser**<br>Browse, upload, download, rename and delete files over SFTP. Wireframe: [project-sftp](wireframes/project-sftp.svg) | ● | ● | · | · | · | · | **iPhone/iPad:** Not built (needs local sftp). **Android:** Not built. **Quest:** Not built. **Web:** Decided against: a page cannot run the computer's ssh, and /api/v1 has no route for it. |
 | **Database browser**<br>Browse a server's MySQL databases, tables and rows over SSH with the stored DB login. Wireframe: [project-db](wireframes/project-db.svg) | ● | ● | · | · | · | · | **Web:** Decided against: a page cannot run the computer's ssh, and /api/v1 has no route for it. |
 
-## Mail, WhatsApp & Slack
+## WhatsApp
 
 | Feature | Windows | Mac | iPhone/iPad | Android | Quest | Web | Notes |
 | --- | :---: | :---: | :---: | :---: | :---: | :---: | --- |
-| **Mail inbox**<br>Read synced mail across accounts with filters, search and threads, reply in plain text in the thread, and delete a message to provider trash. Wireframe: [mail](wireframes/mail.svg) | · | ● | · | · | · | · | **Windows:** The server dropped it (core #384); the mail screen keeps only the mailboxes. **Web:** The server dropped it (core #384). |
-| **WhatsApp**<br>Read and send WhatsApp chats. Wireframe: [whatsapp](wireframes/whatsapp.svg) | ◐ | ◐ | · | · | · | · | **Windows:** Embeds web.whatsapp.com in WebView2; the server's /whatsapp API is not used. **Mac:** Embeds WhatsApp Web; /whatsapp API not used. **Web:** Settings only link the phone that sessions use; the server dropped the chats (core #378). |
-| **Slack inbox**<br>Read Slack conversations and threads, open DMs and send messages. | · | · | · | · | · | · | **Windows:** The server dropped it (core #376). **Web:** The server dropped it (core #376). |
+| **WhatsApp**<br>Link a phone's WhatsApp to the server for agent sessions to use: start it, scan the QR code, see its status and unlink it. Wireframe: [whatsapp](wireframes/whatsapp.svg) | · | ◐ | · | · | · | ● | **Windows:** Embeds web.whatsapp.com in WebView2, which links no phone to the server. **Mac:** Embeds WhatsApp Web; /whatsapp API not used. **Web:** In Settings. |
 
 ## Multi-window & layout
 
@@ -226,20 +223,24 @@ What each Briareus client offers, feature by feature, against the server API (/a
 
 ## Retired features
 
-Features the server or every client has dropped.
+Features the server or every client has dropped. Leftovers are calls or screens a client still carries.
 
-| Feature | Why |
-| --- | --- |
-| **Review loop toggle** | The server no longer has a per-session review loop toggle; core #228 removed it with the old code review system. |
-| **Pull request babysitter** | Core #297 removed the pull request babysitter and its project setting. |
-| **Findings queue** | Core #228 removed findings triage with the old code review system; stored code reviews replace it (see Code reviews & approvals). |
-| **Triage a held round** | Core #228 removed held review rounds and their triage routes. |
-| **Reply/delete on others' reviews** | Core #228 removed the findings reply and delete routes. |
-| **Decide findings on a PR page** | Core #228 removed `POST /pulls/{number}/findings/decision`; a verdict is now overruled on a stored code review. |
-| **Database pool** | Core #274 removed the session database server pool and `/settings/db-servers`. |
-| **Meeting assistant** | Removed from Windows and the Mac in November 2026; no client offers it. |
+| Feature | Why | Leftovers |
+| --- | --- | --- |
+| **Review loop toggle** | The server no longer has a per-session review loop toggle; core #228 removed it with the old code review system. |  |
+| **Pull request babysitter** | Core #297 removed the pull request babysitter and its project setting. |  |
+| **Findings queue** | Core #228 removed findings triage with the old code review system; stored code reviews replace it (see Code reviews & approvals). |  |
+| **Triage a held round** | Core #228 removed held review rounds and their triage routes. |  |
+| **Reply/delete on others' reviews** | Core #228 removed the findings reply and delete routes. |  |
+| **Decide findings on a PR page** | Core #228 removed `POST /pulls/{number}/findings/decision`; a verdict is now overruled on a stored code review. |  |
+| **Database pool** | Core #274 removed the session database server pool and `/settings/db-servers`. |  |
+| **Meeting assistant** | Removed from Windows and the Mac in November 2026; no client offers it. |  |
+| **QA loop toggle** | Core #377 removed the automatic QA run on a session and `POST /sessions/{id}/qa-loop`. | **Mac:** `qa_loop` is in the core table but unused. **iPhone/iPad:** `qa_loop` is in the core table but unused. |
+| **Mail inbox** | Core #384 removed the `/mail` routes that read, answered and deleted messages; connecting a mailbox stays (see Mail accounts). | **Mac:** The Mail screen and its four `/mail` calls. **iPhone/iPad:** The four `/mail` calls are in the core table but unused. |
+| **Slack inbox** | Core #376 removed the routes that read and sent Slack messages; connecting a workspace stays (see Slack workspaces). |  |
 
 ## Server routes no client calls
 
 - **reviewBenchmarks:** `GET /review-benchmarks/cases`, `POST /review-benchmarks/cases`, `PUT /review-benchmarks/cases/{caseId}`, `POST /review-benchmarks/cases/{caseId}/retire`, `POST /review-benchmarks/cases/{caseId}/adjudications`, `GET /review-benchmarks/runs`, `POST /review-benchmarks/runs`, `GET /review-benchmarks/runs/{runId}`, `POST /review-benchmarks/runs/{runId}/cancel`, `PUT /review-benchmarks/runs/{runId}/results/{resultId}/judgments/{findingId}`, `DELETE /review-benchmarks/runs/{runId}/results/{resultId}/judgments/{findingId}`, `GET /review-benchmarks/compare`
+- **liveVoice:** `POST /live-voice`
 - **whatsapp:** `GET /whatsapp/accounts/{id}`

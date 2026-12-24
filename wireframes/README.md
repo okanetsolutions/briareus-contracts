@@ -26,8 +26,8 @@ Across these drawings, the 🎙 Meet header button, the Meeting assistant and Da
 | Issue | [`issue.excalidraw`](issue.excalidraw) · [preview](issue.svg) | Edit PR/issue and update branch, Issue page, Start a session on an issue, Close an issue; its note that an epic is started from the web dashboard is out of date |
 | Findings | [`findings.excalidraw`](findings.excalidraw) · [preview](findings.svg) | Detached windows / panels; its findings queue and triage are retired (core #228), and its note that Windows lacks SSH approvals is out of date |
 | Dashboard | [`dashboard.excalidraw`](dashboard.excalidraw) · [preview](dashboard.svg) | Spend dashboard, Detached windows / panels; the drawing predates provider quotas on the dashboard, which Windows now lists, and its "web dashboard" token instructions are out of date |
-| Mail | [`mail.excalidraw`](mail.excalidraw) · [preview](mail.svg) | Mail inbox; the server dropped it (core #384), and Windows keeps only the mailbox settings |
-| WhatsApp | [`whatsapp.excalidraw`](whatsapp.excalidraw) · [preview](whatsapp.svg) | WhatsApp, Detached windows / panels |
+| Mail inbox (retired) | [`mail.excalidraw`](mail.excalidraw) · [preview](mail.svg) | None: the server dropped the mail inbox (core #384), and Windows keeps only the mailbox settings; kept for reference |
+| WhatsApp | [`whatsapp.excalidraw`](whatsapp.excalidraw) · [preview](whatsapp.svg) | WhatsApp (this draws the embedded WhatsApp Web, not linking a phone), Detached windows / panels |
 | Meeting assistant (retired) | [`meeting.excalidraw`](meeting.excalidraw) · [preview](meeting.svg) | None: the meeting assistant was removed from every client; kept for reference |
 | Settings · Projects | [`settings-projects.excalidraw`](settings-projects.excalidraw) · [preview](settings-projects.svg) | Adapt to server and token, Projects settings; the db chip on project rows drawn here is retired (core #274); its "web dashboard" pointers (Prompts) are out of date |
 | Settings · Providers | [`settings-providers.excalidraw`](settings-providers.excalidraw) · [preview](settings-providers.svg) | Provider quotas, Providers settings |
@@ -51,7 +51,7 @@ Windows ships a simpler version of these screens on core's Home Assistant bridge
 
 These four scenes, the menu status proposal, and their previews can be regenerated together with `node scripts/home-assistant-wireframes.mjs`.
 
-Not drawn, because Windows does not offer them (7): QA loop toggle, Devices & tokens, Reply from notification, GPT-Realtime voice assistant, Hands-free conversation line, CarPlay, Slack inbox. When one is built, draw it from the client that has it.
+Not drawn, because Windows does not offer them (5): Devices & tokens, Reply from notification, GPT-Realtime voice assistant, Hands-free conversation line, CarPlay. When one is built, draw it from the client that has it.
 
 Offered by Windows but not drawn yet (41): Revoke token from the app, Self-update, Weak or lost connection, Pin conversations, Waiting on background work, Task cost history, Pictures in replies, Saved prompt library, Side question (/btw), Guard uncertain sends, Link a pull request, Recover interrupted session, Session mail wake, Session alarms, Publish a file, Annotated preview feedback, QA recordings, SSH and Slack approvals, Stored code reviews, Review outcome and security pass, Review approvals, Security overview, Review quality, GitHub deployments, Envoyer accounts & deployments, Agent memories, Resource stats, CI/CD statistics, SSH host monitoring, Slack workspaces, Server administration, GitHub accounts, Project GitHub account and health, Personal connections, Sharing, Background notifications, Waiting/working overview, Pull requests waiting on you, Sleep mode, Now playing, Search conversations. Each says so with `undrawn` in `features/features.json`; draw it from the Windows screen and replace `undrawn` with its `wireframes`.
 

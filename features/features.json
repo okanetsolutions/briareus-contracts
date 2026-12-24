@@ -750,28 +750,6 @@
           ]
         },
         {
-          "id": "qa-loop",
-          "title": "QA loop toggle",
-          "description": "Arm an automatic QA run on a session.",
-          "api": [
-            "POST /sessions/{id}/qa-loop"
-          ],
-          "support": {
-            "windows": "none",
-            "mac": "none",
-            "ios": "none",
-            "android": "none",
-            "quest": "none",
-            "web": "none"
-          },
-          "notes": {
-            "windows": "The server dropped it (core #377).",
-            "mac": "qa_loop is in the core table but unused.",
-            "ios": "qa_loop is in the core table but unused.",
-            "web": "The server dropped it (core #377)."
-          }
-        },
-        {
           "id": "link-pr",
           "title": "Link a pull request",
           "description": "Attach a PR to a session after the server checks the branch.",
@@ -935,7 +913,9 @@
           "description": "Open a PR on its description, checks, reviews, commits, linked issues and prior conversations.",
           "api": [
             "GET /pulls/{number}",
-            "GET /pulls/{number}/description"
+            "GET /pulls/{number}/description",
+            "GET /pulls/{number}/commits",
+            "GET /pulls/{number}/checks"
           ],
           "support": {
             "windows": "full",
@@ -1004,6 +984,8 @@
           "description": "Serve a PR's branch and view the running app in an embedded browser, with Cloudflare Access handled.",
           "api": [
             "POST /pulls/{number}/serve",
+            "POST /sessions/{id}/serve",
+            "GET /sessions/{id}/preview",
             "GET /preview/access"
           ],
           "support": {
@@ -1031,7 +1013,9 @@
           "title": "Run default branch",
           "description": "Serve the project's default branch (with a run profile) from the project screen.",
           "api": [
-            "POST /branches/serve"
+            "POST /branches/serve",
+            "POST /sessions/{id}/serve",
+            "GET /sessions/{id}/preview"
           ],
           "support": {
             "windows": "full",
@@ -1051,6 +1035,8 @@
           "title": "Annotated preview feedback",
           "description": "Mark a point on a preview screenshot and send it to the agent as feedback.",
           "api": [
+            "GET /sessions/{id}/preview",
+            "GET /sessions/{id}/browser/screenshot",
             "POST /sessions/{id}/preview/feedback",
             "POST /uploads"
           ],
@@ -1165,7 +1151,7 @@
           "title": "QA recordings",
           "description": "Play the videos a Record QA run captured.",
           "api": [
-            "GET /videos/*file"
+            "GET /videos/{file}"
           ],
           "support": {
             "windows": "full",
@@ -1190,7 +1176,9 @@
           "description": "Approve or deny agents' pending SSH commands and Slack posts.",
           "api": [
             "GET /attention",
+            "GET /ssh/requests",
             "POST /ssh/requests/{id}/decision",
+            "GET /slack/requests",
             "POST /slack/requests/{id}/decision"
           ],
           "support": {
@@ -1214,8 +1202,10 @@
           "description": "List the code reviews Briareus ran on a pull request with cost and findings, mark one handled or reopen it, and overrule a finding's verdict with a reason.",
           "api": [
             "GET /pulls/{number}/code-reviews",
-            "PATCH /pulls/{number}/code-reviews/{id}",
-            "PATCH /pulls/{number}/code-reviews/{id}/findings/{findingId}"
+            "PATCH /pulls/{number}/code-reviews/{reviewId}",
+            "PATCH /pulls/{number}/code-reviews/{reviewId}/findings/{findingId}",
+            "GET /pulls/{number}/code-review-decisions",
+            "PATCH /pulls/{number}/code-review-decisions/{decisionId}"
           ],
           "support": {
             "windows": "full",
@@ -1251,6 +1241,7 @@
           "title": "Review approvals",
           "description": "See the human approvals a pull request's risk tier asks for, record your approval of the reviewed head with a note, or withdraw one of yours.",
           "api": [
+            "GET /pulls/{number}/approvals",
             "POST /pulls/{number}/approvals",
             "POST /pulls/{number}/approvals/{approvalId}/withdraw"
           ],
@@ -1315,7 +1306,8 @@
           "title": "Issue list",
           "description": "List open issues with sub-issues under epics and answering PRs, filtered by author/assignee/label.",
           "api": [
-            "GET /pulls"
+            "GET /pulls",
+            "GET /issues"
           ],
           "support": {
             "windows": "full",
@@ -1469,8 +1461,11 @@
           "description": "Browse Forge servers/sites for the project and edit deploy script and .env.",
           "api": [
             "GET /forge/accounts/{account}/servers",
+            "GET /forge/accounts/{account}/servers/{server}/sites",
             "GET /forge/accounts/{account}/servers/{server}/sites/{site}",
+            "GET /forge/accounts/{account}/servers/{server}/sites/{site}/env",
             "PUT /forge/accounts/{account}/servers/{server}/sites/{site}/env",
+            "GET /forge/accounts/{account}/servers/{server}/sites/{site}/deployment-script",
             "PUT /forge/accounts/{account}/servers/{server}/sites/{site}/deployment-script"
           ],
           "support": {
@@ -1492,6 +1487,7 @@
           "description": "See deployments per environment and plan/dispatch a deploy.",
           "api": [
             "GET /deployments",
+            "GET /deployments/config",
             "POST /deployments/config",
             "POST /deployments/plan",
             "POST /deployments/dispatch",
@@ -1517,9 +1513,14 @@
           "api": [
             "GET /settings/envoyer/accounts",
             "POST /settings/envoyer/accounts",
+            "PUT /settings/envoyer/accounts/{id}",
+            "DELETE /settings/envoyer/accounts/{id}",
             "GET /envoyer/accounts",
             "GET /envoyer/accounts/{id}/projects",
+            "GET /envoyer/accounts/{id}/projects/{project}",
+            "GET /envoyer/accounts/{id}/projects/{project}/servers",
             "GET /envoyer/accounts/{id}/projects/{project}/deployments",
+            "GET /envoyer/accounts/{id}/projects/{project}/deployments/{deployment}",
             "POST /envoyer/accounts/{id}/projects/{project}/deployments"
           ],
           "support": {
@@ -1618,25 +1619,23 @@
         {
           "id": "resource-stats",
           "title": "Resource stats",
-          "description": "See what each open session costs the machine (CPU, memory, processes, workspace disk, the last hour) and a server dashboard of the machine, the Briareus process, its disks and every open session.",
+          "description": "See how the server is doing: the machine's CPU, memory and disks, the Briareus process on it, and the last hour.",
           "api": [
-            "GET /sessions/{id}/stats",
-            "GET /stats/sessions",
             "GET /stats/server"
           ],
           "support": {
-            "windows": "partial",
+            "windows": "full",
             "mac": "full",
             "ios": "full",
             "android": "none",
             "quest": "none",
-            "web": "partial"
+            "web": "full"
           },
           "notes": {
-            "windows": "Only the Server resources dashboard, opened from Status; the server dropped the per-session readings (core #399).",
-            "mac": "Resources from the conversation header; the Server dashboard from ◉ Status.",
-            "ios": "Resources from the conversation's menu; the Server dashboard from the Status tab.",
-            "web": "Only the server dashboard, on Status; the server dropped the per-session readings (core #399)."
+            "windows": "The Server resources dashboard, opened from Status.",
+            "mac": "The Server dashboard from ◉ Status. Resources in the conversation header and the dashboard's Sessions tab are for the per-session readings the server dropped (core #399).",
+            "ios": "The Server dashboard from the Status tab. Resources in the conversation's menu and the dashboard's Sessions tab are for the per-session readings the server dropped (core #399).",
+            "web": "On Status."
           },
           "undrawn": "Windows offers it, but no wireframe draws it yet."
         },
@@ -1646,7 +1645,9 @@
           "description": "See CI success rate, failures and durations per day, repository and check, and page through recent runs, for every project or one.",
           "api": [
             "GET /stats/ci",
-            "GET /ci/runs"
+            "GET /ci/runs",
+            "GET /settings/ci-rates",
+            "PUT /settings/ci-rates"
           ],
           "support": {
             "windows": "full",
@@ -1695,7 +1696,9 @@
             "POST /settings/projects",
             "PUT /settings/projects/{id}",
             "DELETE /settings/projects/{id}",
-            "PUT /settings/projects/order"
+            "PUT /settings/projects/order",
+            "GET /settings/projects/{id}/backup",
+            "POST /settings/projects/{id}/backup"
           ],
           "support": {
             "windows": "partial",
@@ -1722,7 +1725,9 @@
             "GET /settings/providers",
             "POST /settings/providers",
             "PUT /settings/providers/{id}",
+            "DELETE /settings/providers/{id}",
             "POST /settings/providers/test",
+            "POST /settings/providers/{id}/login",
             "POST /settings/providers/{id}/login/start",
             "POST /settings/providers/{id}/login/finish"
           ],
@@ -1747,6 +1752,7 @@
             "GET /settings/ssh/servers",
             "POST /settings/ssh/servers",
             "PUT /settings/ssh/servers/{id}",
+            "DELETE /settings/ssh/servers/{id}",
             "GET /settings/ssh/servers/{id}/db-credentials"
           ],
           "support": {
@@ -1772,7 +1778,8 @@
           "api": [
             "GET /settings/forge/accounts",
             "POST /settings/forge/accounts",
-            "PUT /settings/forge/accounts/{id}"
+            "PUT /settings/forge/accounts/{id}",
+            "DELETE /settings/forge/accounts/{id}"
           ],
           "support": {
             "windows": "full",
@@ -1794,7 +1801,8 @@
           "api": [
             "GET /settings/slack/workspaces",
             "POST /settings/slack/workspaces",
-            "PUT /settings/slack/workspaces/{id}"
+            "PUT /settings/slack/workspaces/{id}",
+            "DELETE /settings/slack/workspaces/{id}"
           ],
           "support": {
             "windows": "partial",
@@ -1816,6 +1824,8 @@
           "description": "Connect, sync, relabel and disconnect mailboxes (Admin).",
           "api": [
             "GET /settings/mail/accounts",
+            "PUT /settings/mail/accounts/{id}",
+            "DELETE /settings/mail/accounts/{id}",
             "POST /settings/mail/accounts/connect",
             "POST /settings/mail/accounts/connect/finish",
             "POST /settings/mail/accounts/{id}/sync"
@@ -1840,6 +1850,8 @@
           "api": [
             "GET /settings/mcp/servers",
             "POST /settings/mcp/servers",
+            "PUT /settings/mcp/servers/{id}",
+            "DELETE /settings/mcp/servers/{id}",
             "POST /settings/mcp/servers/{id}/connect",
             "POST /settings/mcp/servers/{id}/finish-sign-in"
           ],
@@ -1865,8 +1877,10 @@
             "POST /maintenance",
             "GET /settings/workspaces",
             "POST /settings/workspaces/{slot}/clean",
+            "POST /settings/workspaces/{slot}/reset-setup",
             "GET /settings/templates",
             "PUT /settings/templates",
+            "GET /settings/projects/{id}/update",
             "POST /settings/projects/{id}/update"
           ],
           "support": {
@@ -2181,6 +2195,7 @@
             "GET /sessions/{id}/browser",
             "POST /sessions/{id}/browser",
             "DELETE /sessions/{id}/browser",
+            "GET /sessions/{id}/browser/screenshot",
             "GET /sessions/{id}/browser/stream",
             "POST /sessions/{id}/browser/input"
           ],
@@ -2288,82 +2303,34 @@
     },
     {
       "id": "inboxes",
-      "title": "Mail, WhatsApp & Slack",
+      "title": "WhatsApp",
       "features": [
-        {
-          "id": "mail-inbox",
-          "title": "Mail inbox",
-          "description": "Read synced mail across accounts with filters, search and threads, reply in plain text in the thread, and delete a message to provider trash.",
-          "api": [
-            "GET /settings/mail/accounts",
-            "GET /mail/messages",
-            "GET /mail/accounts/{account}/messages/{id}",
-            "DELETE /mail/accounts/{account}/messages/{id}",
-            "POST /mail/accounts/{account}/messages/{id}/reply"
-          ],
-          "support": {
-            "windows": "none",
-            "mac": "full",
-            "ios": "none",
-            "android": "none",
-            "quest": "none",
-            "web": "none"
-          },
-          "notes": {
-            "windows": "The server dropped it (core #384); the mail screen keeps only the mailboxes.",
-            "web": "The server dropped it (core #384)."
-          },
-          "wireframes": [
-            "mail"
-          ]
-        },
         {
           "id": "whatsapp",
           "title": "WhatsApp",
-          "description": "Read and send WhatsApp chats.",
+          "description": "Link a phone's WhatsApp to the server for agent sessions to use: start it, scan the QR code, see its status and unlink it.",
           "api": [
             "GET /whatsapp/accounts",
-            "GET /whatsapp/accounts/{id}/conversations",
-            "POST /whatsapp/accounts/{id}/conversations/{chat}/messages"
+            "POST /whatsapp/accounts/{id}/start",
+            "GET /whatsapp/accounts/{id}/qr",
+            "POST /whatsapp/accounts/{id}/logout"
           ],
           "support": {
-            "windows": "partial",
+            "windows": "none",
             "mac": "partial",
             "ios": "none",
             "android": "none",
             "quest": "none",
-            "web": "none"
+            "web": "full"
           },
           "notes": {
-            "windows": "Embeds web.whatsapp.com in WebView2; the server's /whatsapp API is not used.",
+            "windows": "Embeds web.whatsapp.com in WebView2, which links no phone to the server.",
             "mac": "Embeds WhatsApp Web; /whatsapp API not used.",
-            "web": "Settings only link the phone that sessions use; the server dropped the chats (core #378)."
+            "web": "In Settings."
           },
           "wireframes": [
             "whatsapp"
           ]
-        },
-        {
-          "id": "slack-inbox",
-          "title": "Slack inbox",
-          "description": "Read Slack conversations and threads, open DMs and send messages.",
-          "api": [
-            "GET /slack/workspaces/{id}/conversations",
-            "GET /slack/workspaces/{id}/conversations/{channel}/messages",
-            "POST /slack/workspaces/{id}/conversations/{channel}/messages"
-          ],
-          "support": {
-            "windows": "none",
-            "mac": "none",
-            "ios": "none",
-            "android": "none",
-            "quest": "none",
-            "web": "none"
-          },
-          "notes": {
-            "windows": "The server dropped it (core #376).",
-            "web": "The server dropped it (core #376)."
-          }
         }
       ]
     },
@@ -2699,6 +2666,12 @@
       ]
     },
     {
+      "group": "liveVoice",
+      "routes": [
+        "POST /live-voice"
+      ]
+    },
+    {
       "group": "whatsapp",
       "routes": [
         "GET /whatsapp/accounts/{id}"
@@ -2745,6 +2718,29 @@
       "id": "meeting-assistant",
       "title": "Meeting assistant",
       "reason": "Removed from Windows and the Mac in November 2026; no client offers it."
+    },
+    {
+      "id": "qa-loop",
+      "title": "QA loop toggle",
+      "reason": "Core #377 removed the automatic QA run on a session and `POST /sessions/{id}/qa-loop`.",
+      "leftovers": {
+        "mac": "`qa_loop` is in the core table but unused.",
+        "ios": "`qa_loop` is in the core table but unused."
+      }
+    },
+    {
+      "id": "mail-inbox",
+      "title": "Mail inbox",
+      "reason": "Core #384 removed the `/mail` routes that read, answered and deleted messages; connecting a mailbox stays (see Mail accounts).",
+      "leftovers": {
+        "mac": "The Mail screen and its four `/mail` calls.",
+        "ios": "The four `/mail` calls are in the core table but unused."
+      }
+    },
+    {
+      "id": "slack-inbox",
+      "title": "Slack inbox",
+      "reason": "Core #376 removed the routes that read and sent Slack messages; connecting a workspace stays (see Slack workspaces)."
     }
   ]
 }
