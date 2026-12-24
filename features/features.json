@@ -2336,12 +2336,12 @@
             "ios": "none",
             "android": "none",
             "quest": "none",
-            "web": "full"
+            "web": "none"
           },
           "notes": {
             "windows": "Embeds web.whatsapp.com in WebView2, which links no phone to the server.",
             "mac": "Embeds WhatsApp Web, which links no phone to the server.",
-            "web": "In Settings."
+            "web": "Decided against: the web client does not need to link a phone."
           },
           "wireframes": [
             "whatsapp"
@@ -2683,7 +2683,11 @@
     {
       "group": "whatsapp",
       "routes": [
-        "GET /whatsapp/accounts/{id}"
+        "GET /whatsapp/accounts",
+        "GET /whatsapp/accounts/{id}",
+        "POST /whatsapp/accounts/{id}/start",
+        "GET /whatsapp/accounts/{id}/qr",
+        "POST /whatsapp/accounts/{id}/logout"
       ]
     }
   ],
